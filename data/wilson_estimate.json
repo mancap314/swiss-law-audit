@@ -1,0 +1,49 @@
+{
+  "methodology": "Ground-truth-verified 400-clause stratified random audit (200 active domestic federal cross-referencing articles + 200 active cantonal cross-referencing articles, seed=20261209). Every defect counted in the sample is verified directly against Fedlex SPARQL/XML and cantonal repeal tables (including broader DE/FR/IT reference omissions and unlinked citations outside our strictest published rules), then extrapolated using 95% Wilson score confidence intervals.",
+  "caveat": "Because this grounded audit only counts mechanically verifiable defects (omitting implicit prose references like 'the aforementioned law' and unindexed cantonal-to-cantonal repeals in PDF-only cantons), it represents a conservative lower-bound estimate of total formal defects across Swiss law.",
+  "federal": {
+    "population_ref_articles": 22744,
+    "sample_n": 200,
+    "verified_defects": 0,
+    "rate_pct": 0.0,
+    "estimate": 0,
+    "wilson_95_ci": [
+      0,
+      429
+    ],
+    "sample_hits": []
+  },
+  "cantonal": {
+    "population_ref_articles": 62130,
+    "sample_n": 200,
+    "verified_defects": 1,
+    "rate_pct": 0.5,
+    "estimate": 311,
+    "wilson_95_ci": [
+      55,
+      1726
+    ],
+    "sample_hits": [
+      {
+        "jur": "BE",
+        "sr": "910.1",
+        "art": "1",
+        "reasons": [
+          "repealed_fed_sr:914.1",
+          "repealed_fed_sr:916.350.1"
+        ]
+      }
+    ]
+  },
+  "combined": {
+    "population_ref_articles": 84874,
+    "sample_n": 400,
+    "verified_defects": 1,
+    "rate_pct": 0.25,
+    "estimate": 311,
+    "wilson_95_ci": [
+      55,
+      2155
+    ]
+  }
+}

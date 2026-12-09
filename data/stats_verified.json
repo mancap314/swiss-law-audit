@@ -1,78 +1,78 @@
 {
   "audit_date": "2026-12-09",
-  "elapsed_s": 401.5,
-  "total_verified": 490,
+  "elapsed_s": 94.3,
+  "total_verified": 637,
   "dropped_quality": {
     "ref_nonexistent_article": 3
   },
   "dropped_dead_url": 0,
-  "live_url_verified_count": 449,
+  "live_url_verified_count": 576,
   "by_type": {
-    "ref_repealed_act": 181,
-    "ref_repealed_article": 86,
+    "ref_repealed_act": 315,
+    "ref_repealed_article": 116,
     "ref_nonexistent_article": 59,
     "ref_future_break": 4,
     "multilingual_divergence": 55,
-    "duplicate_numbering": 1,
-    "repeated_word": 102,
+    "repeated_word": 86,
     "impossible_date": 2
   },
   "by_scope": {
-    "federal": 212,
-    "cantonal": 278
+    "federal": 215,
+    "cantonal": 422
   },
   "by_confidence": {
-    "certo": 324,
-    "probabile": 166
+    "certo": 477,
+    "probabile": 160
   },
   "by_domain": {
-    "State, People & Authorities": 58,
-    "Private Law, Civil Procedure & Enforcement": 45,
-    "Criminal Law, Criminal Procedure & Execution": 32,
-    "Education, Science & Culture": 69,
+    "State, People & Authorities": 91,
+    "Private Law, Civil Procedure & Enforcement": 53,
+    "Criminal Law, Criminal Procedure & Execution": 48,
+    "Education, Science & Culture": 86,
     "National Defense": 31,
-    "Finance & Taxation": 37,
-    "Public Works, Energy & Transport": 64,
-    "Health, Labor & Social Security": 80,
-    "Economy & Technical Cooperation": 69,
-    "Other": 5
+    "Finance & Taxation": 40,
+    "Public Works, Energy & Transport": 82,
+    "Health, Labor & Social Security": 124,
+    "Economy & Technical Cooperation": 75,
+    "Cantonal Systematic (RSG)": 1,
+    "Other": 6
   },
   "by_lang": {
-    "de": 313,
-    "fr": 114,
-    "it": 47,
+    "de": 349,
+    "fr": 235,
+    "it": 37,
     "fr/de": 4,
     "de/fr": 12
   },
   "durations": {
     "all": {
-      "count": 254,
-      "median_years": 11.1,
-      "mean_years": 12.7,
+      "count": 287,
+      "median_years": 10.9,
+      "mean_years": 12.5,
       "max_years": 50.9,
-      "gt_10_years": 134
+      "gt_10_years": 152
     },
     "federal": {
-      "count": 83,
-      "median_years": 6.9,
-      "mean_years": 9.1,
+      "count": 92,
+      "median_years": 7.9,
+      "mean_years": 9.6,
       "max_years": 27.9,
-      "gt_10_years": 33
+      "gt_10_years": 41
     },
     "cantonal": {
-      "count": 171,
-      "median_years": 12.9,
-      "mean_years": 14.5,
+      "count": 195,
+      "median_years": 11.9,
+      "mean_years": 13.9,
       "max_years": 50.9,
-      "gt_10_years": 101
+      "gt_10_years": 111
     },
     "by_decade": {
       "1970s": 3,
       "1980s": 2,
-      "1990s": 11,
-      "2000s": 52,
-      "2010s": 82,
-      "2020s": 104
+      "1990s": 12,
+      "2000s": 58,
+      "2010s": 97,
+      "2020s": 115
     }
   },
   "top_repeal_clusters": [
@@ -98,6 +98,12 @@
       "target_sr": "CH SR 741.031",
       "target_title": "Ordnungsbussenverordnung (OBV) vom 4. März 1996",
       "repeal_date": "2020-01-01",
+      "broken_refs": 6
+    },
+    {
+      "target_sr": "CH SR 831.10",
+      "target_title": "Bundesgesetz vom 20. Dezember 1946 über die Alters- und Hinterlassenenversicherung (AHVG)",
+      "repeal_date": "2024-01-01",
       "broken_refs": 6
     },
     {
@@ -131,6 +137,12 @@
       "broken_refs": 3
     },
     {
+      "target_sr": "CH SR 172.056.111",
+      "target_title": "Ordonnance du DETEC du 18 juillet 2002 sur l'exemption du droit des marchés publics",
+      "repeal_date": "2021-01-01",
+      "broken_refs": 3
+    },
+    {
       "target_sr": "CH SR 823.21",
       "target_title": "Ordonnance du 6 octobre 1986 limitant le nombre des étrangers (OLE)",
       "repeal_date": "2008-01-01",
@@ -138,7 +150,7 @@
     },
     {
       "target_sr": "CH SR 743.22",
-      "target_title": "Konkordat vom 15. Oktober 1951 über die nicht eidgenössisch konzessionierten Seilbahnen und Skilifte",
+      "target_title": "Konkordat vom 15. Oktober 1951 über die nicht eidgenössisch konzessionierten Seilbahnen und Skilifte ",
       "repeal_date": "2005-01-01",
       "broken_refs": 3
     },
@@ -152,18 +164,6 @@
       "target_sr": "CH SR 921.0",
       "target_title": "Bundesgesetz vom 4. Oktober 1991 über den Wald (Waldgesetz, WaG)",
       "repeal_date": "2013-07-01",
-      "broken_refs": 3
-    },
-    {
-      "target_sr": "CH SR 837.0",
-      "target_title": "Bundesgesetz vom 25. Juni 1982 über die obligatorische Arbeitslosenversicherung und die Insolvenzentschädigung (Arbeitslosenversicherungsgesetz, AVIG)",
-      "repeal_date": "2003-07-01",
-      "broken_refs": 3
-    },
-    {
-      "target_sr": "CH SR 831.40",
-      "target_title": "Bundesgesetz vom 25. Juni 1982 über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVG)",
-      "repeal_date": "2012-01-01",
       "broken_refs": 3
     }
   ],
@@ -191,6 +191,24 @@
   "cantons_covered": 26,
   "canton_breakdown": [
     {
+      "canton": "FR",
+      "name": "Fribourg / Freiburg",
+      "active_acts": 811,
+      "articles": 41198,
+      "errors_total": 138,
+      "by_type": {
+        "ref_repealed_act": 125,
+        "ref_repealed_article": 4,
+        "ref_nonexistent_article": 2,
+        "multilingual_divergence": 4,
+        "repeated_word": 3
+      },
+      "sources": {
+        "lexwork_json": 1434,
+        "lexwork_pdf": 188
+      }
+    },
+    {
       "canton": "JU",
       "name": "Jura",
       "active_acts": 855,
@@ -208,15 +226,30 @@
       "name": "Valais / Wallis",
       "active_acts": 693,
       "articles": 36162,
-      "errors_total": 24,
+      "errors_total": 27,
       "by_type": {
-        "ref_repealed_article": 4,
+        "ref_repealed_article": 7,
         "ref_nonexistent_article": 4,
         "multilingual_divergence": 12,
         "repeated_word": 4
       },
       "sources": {
         "lexwork_json": 1386
+      }
+    },
+    {
+      "canton": "BE",
+      "name": "Bern",
+      "active_acts": 712,
+      "articles": 72783,
+      "errors_total": 22,
+      "by_type": {
+        "ref_repealed_act": 17,
+        "ref_repealed_article": 4,
+        "ref_future_break": 1
+      },
+      "sources": {
+        "lexfind_pdf": 712
       }
     },
     {
@@ -247,29 +280,14 @@
       }
     },
     {
-      "canton": "BE",
-      "name": "Bern",
-      "active_acts": 712,
-      "articles": 72783,
-      "errors_total": 20,
-      "by_type": {
-        "ref_repealed_act": 17,
-        "ref_repealed_article": 2,
-        "ref_future_break": 1
-      },
-      "sources": {
-        "lexfind_pdf": 712
-      }
-    },
-    {
       "canton": "SZ",
       "name": "Schwyz",
       "active_acts": 430,
       "articles": 10562,
-      "errors_total": 20,
+      "errors_total": 21,
       "by_type": {
         "ref_repealed_act": 10,
-        "ref_repealed_article": 3,
+        "ref_repealed_article": 4,
         "ref_nonexistent_article": 6,
         "ref_future_break": 1
       },
@@ -278,29 +296,14 @@
       }
     },
     {
-      "canton": "ZH",
-      "name": "Zürich",
-      "active_acts": 945,
-      "articles": 24519,
-      "errors_total": 15,
-      "by_type": {
-        "ref_repealed_act": 13,
-        "ref_repealed_article": 1,
-        "ref_nonexistent_article": 1
-      },
-      "sources": {
-        "lexfind_pdf": 945
-      }
-    },
-    {
       "canton": "ZG",
       "name": "Zug",
       "active_acts": 690,
       "articles": 9877,
-      "errors_total": 13,
+      "errors_total": 14,
       "by_type": {
         "ref_repealed_act": 2,
-        "ref_repealed_article": 4,
+        "ref_repealed_article": 5,
         "ref_nonexistent_article": 5,
         "repeated_word": 2
       },
@@ -310,35 +313,52 @@
       }
     },
     {
-      "canton": "FR",
-      "name": "Fribourg / Freiburg",
-      "active_acts": 811,
-      "articles": 41198,
-      "errors_total": 12,
+      "canton": "ZH",
+      "name": "Zürich",
+      "active_acts": 945,
+      "articles": 24519,
+      "errors_total": 14,
       "by_type": {
-        "ref_repealed_act": 1,
-        "ref_repealed_article": 2,
-        "ref_nonexistent_article": 2,
-        "multilingual_divergence": 4,
-        "repeated_word": 3
+        "ref_repealed_act": 12,
+        "ref_repealed_article": 1,
+        "ref_nonexistent_article": 1
       },
       "sources": {
-        "lexwork_json": 1434,
-        "lexwork_pdf": 188
+        "lexfind_pdf": 945
       }
     },
     {
-      "canton": "TI",
-      "name": "Ticino",
-      "active_acts": 623,
-      "articles": 4526,
+      "canton": "SO",
+      "name": "Solothurn",
+      "active_acts": 540,
+      "articles": 12689,
       "errors_total": 12,
       "by_type": {
-        "ref_repealed_act": 1,
-        "repeated_word": 11
+        "ref_repealed_act": 7,
+        "ref_repealed_article": 3,
+        "ref_nonexistent_article": 2
       },
       "sources": {
-        "ti_html": 623
+        "lexwork_json": 389,
+        "lexwork_pdf": 151
+      }
+    },
+    {
+      "canton": "BS",
+      "name": "Basel-Stadt",
+      "active_acts": 1066,
+      "articles": 17743,
+      "errors_total": 10,
+      "by_type": {
+        "ref_repealed_act": 1,
+        "ref_repealed_article": 6,
+        "ref_nonexistent_article": 1,
+        "impossible_date": 1,
+        "repeated_word": 1
+      },
+      "sources": {
+        "lexwork_json": 862,
+        "lexwork_pdf": 204
       }
     },
     {
@@ -346,10 +366,10 @@
       "name": "Luzern",
       "active_acts": 630,
       "articles": 14942,
-      "errors_total": 9,
+      "errors_total": 10,
       "by_type": {
         "ref_repealed_act": 5,
-        "ref_repealed_article": 1,
+        "ref_repealed_article": 2,
         "ref_nonexistent_article": 2,
         "repeated_word": 1
       },
@@ -363,11 +383,11 @@
       "name": "Obwalden",
       "active_acts": 517,
       "articles": 8622,
-      "errors_total": 9,
+      "errors_total": 10,
       "by_type": {
-        "ref_repealed_act": 6,
-        "ref_nonexistent_article": 2,
-        "repeated_word": 1
+        "ref_repealed_act": 7,
+        "ref_repealed_article": 1,
+        "ref_nonexistent_article": 2
       },
       "sources": {
         "lexwork_json": 395,
@@ -375,35 +395,52 @@
       }
     },
     {
-      "canton": "VD",
-      "name": "Vaud",
-      "active_acts": 895,
-      "articles": 25555,
-      "errors_total": 8,
+      "canton": "AR",
+      "name": "Appenzell Ausserrhoden",
+      "active_acts": 332,
+      "articles": 7461,
+      "errors_total": 9,
       "by_type": {
-        "ref_repealed_act": 1,
-        "repeated_word": 7
-      },
-      "sources": {
-        "blv_html": 897
-      }
-    },
-    {
-      "canton": "BS",
-      "name": "Basel-Stadt",
-      "active_acts": 1066,
-      "articles": 17743,
-      "errors_total": 7,
-      "by_type": {
-        "ref_repealed_act": 1,
+        "ref_repealed_act": 4,
         "ref_repealed_article": 3,
         "ref_nonexistent_article": 1,
-        "impossible_date": 1,
         "repeated_word": 1
       },
       "sources": {
-        "lexwork_json": 862,
-        "lexwork_pdf": 204
+        "lexwork_json": 266,
+        "lexwork_pdf": 66
+      }
+    },
+    {
+      "canton": "BL",
+      "name": "Basel-Landschaft",
+      "active_acts": 860,
+      "articles": 16036,
+      "errors_total": 7,
+      "by_type": {
+        "ref_repealed_article": 3,
+        "ref_nonexistent_article": 3,
+        "repeated_word": 1
+      },
+      "sources": {
+        "lexwork_json": 855,
+        "lexwork_pdf": 5
+      }
+    },
+    {
+      "canton": "NW",
+      "name": "Nidwalden",
+      "active_acts": 401,
+      "articles": 10976,
+      "errors_total": 7,
+      "by_type": {
+        "ref_repealed_act": 2,
+        "ref_repealed_article": 1,
+        "ref_nonexistent_article": 4
+      },
+      "sources": {
+        "lexwork_json": 397,
+        "lexwork_pdf": 4
       }
     },
     {
@@ -422,68 +459,33 @@
       }
     },
     {
-      "canton": "AR",
-      "name": "Appenzell Ausserrhoden",
-      "active_acts": 332,
-      "articles": 7461,
+      "canton": "AG",
+      "name": "Aargau",
+      "active_acts": 463,
+      "articles": 11247,
       "errors_total": 6,
       "by_type": {
         "ref_repealed_act": 2,
-        "ref_repealed_article": 2,
-        "ref_nonexistent_article": 1,
-        "repeated_word": 1
+        "ref_repealed_article": 4
       },
       "sources": {
-        "lexwork_json": 266,
-        "lexwork_pdf": 66
+        "lexwork_json": 399,
+        "lexwork_pdf": 64
       }
     },
     {
-      "canton": "NW",
-      "name": "Nidwalden",
-      "active_acts": 401,
-      "articles": 10976,
+      "canton": "AI",
+      "name": "Appenzell Innerrhoden",
+      "active_acts": 421,
+      "articles": 7081,
       "errors_total": 6,
       "by_type": {
-        "ref_repealed_act": 1,
-        "ref_repealed_article": 1,
-        "ref_nonexistent_article": 4
-      },
-      "sources": {
-        "lexwork_json": 397,
-        "lexwork_pdf": 4
-      }
-    },
-    {
-      "canton": "SO",
-      "name": "Solothurn",
-      "active_acts": 540,
-      "articles": 12689,
-      "errors_total": 6,
-      "by_type": {
-        "ref_repealed_act": 3,
-        "ref_repealed_article": 1,
+        "ref_repealed_article": 4,
         "ref_nonexistent_article": 2
       },
       "sources": {
-        "lexwork_json": 389,
-        "lexwork_pdf": 151
-      }
-    },
-    {
-      "canton": "BL",
-      "name": "Basel-Landschaft",
-      "active_acts": 860,
-      "articles": 16036,
-      "errors_total": 5,
-      "by_type": {
-        "ref_repealed_article": 1,
-        "ref_nonexistent_article": 3,
-        "repeated_word": 1
-      },
-      "sources": {
-        "lexwork_json": 855,
-        "lexwork_pdf": 5
+        "lexwork_json": 414,
+        "lexwork_pdf": 7
       }
     },
     {
@@ -491,9 +493,9 @@
       "name": "Glarus",
       "active_acts": 489,
       "articles": 10096,
-      "errors_total": 5,
+      "errors_total": 6,
       "by_type": {
-        "ref_repealed_article": 2,
+        "ref_repealed_article": 3,
         "ref_nonexistent_article": 1,
         "impossible_date": 1,
         "repeated_word": 1
@@ -504,32 +506,17 @@
       }
     },
     {
-      "canton": "AI",
-      "name": "Appenzell Innerrhoden",
-      "active_acts": 421,
-      "articles": 7081,
+      "canton": "VD",
+      "name": "Vaud",
+      "active_acts": 895,
+      "articles": 25555,
       "errors_total": 4,
       "by_type": {
-        "ref_repealed_article": 2,
-        "ref_nonexistent_article": 2
+        "ref_repealed_act": 1,
+        "repeated_word": 3
       },
       "sources": {
-        "lexwork_json": 414,
-        "lexwork_pdf": 7
-      }
-    },
-    {
-      "canton": "AG",
-      "name": "Aargau",
-      "active_acts": 463,
-      "articles": 11247,
-      "errors_total": 3,
-      "by_type": {
-        "ref_repealed_article": 3
-      },
-      "sources": {
-        "lexwork_json": 399,
-        "lexwork_pdf": 64
+        "blv_html": 897
       }
     },
     {
@@ -550,13 +537,28 @@
       "name": "Thurgau",
       "active_acts": 461,
       "articles": 11114,
-      "errors_total": 2,
+      "errors_total": 3,
       "by_type": {
+        "ref_repealed_article": 1,
         "repeated_word": 2
       },
       "sources": {
         "lexwork_json": 460,
         "lexwork_pdf": 1
+      }
+    },
+    {
+      "canton": "TI",
+      "name": "Ticino",
+      "active_acts": 623,
+      "articles": 4526,
+      "errors_total": 3,
+      "by_type": {
+        "ref_repealed_act": 1,
+        "repeated_word": 2
+      },
+      "sources": {
+        "ti_html": 623
       }
     },
     {
@@ -578,19 +580,317 @@
       "name": "Genève",
       "active_acts": 377,
       "articles": 11970,
-      "errors_total": 0,
-      "by_type": {},
+      "errors_total": 1,
+      "by_type": {
+        "ref_repealed_act": 1
+      },
       "sources": {
         "sil_html": 377
       }
     }
   ],
+  "by_type_scope": {
+    "ref_repealed_act": {
+      "federal": 38,
+      "cantonal": 277,
+      "total": 315
+    },
+    "ref_repealed_article": {
+      "federal": 57,
+      "cantonal": 59,
+      "total": 116
+    },
+    "ref_nonexistent_article": {
+      "federal": 23,
+      "cantonal": 36,
+      "total": 59
+    },
+    "ref_future_break": {
+      "federal": 2,
+      "cantonal": 2,
+      "total": 4
+    },
+    "multilingual_divergence": {
+      "federal": 39,
+      "cantonal": 16,
+      "total": 55
+    },
+    "repeated_word": {
+      "federal": 56,
+      "cantonal": 30,
+      "total": 86
+    },
+    "impossible_date": {
+      "federal": 0,
+      "cantonal": 2,
+      "total": 2
+    }
+  },
+  "sub_metrics": {
+    "paragraph_level_repealed": 41,
+    "fed_to_fed_repealed_acts": 38,
+    "cant_to_fed_repealed_acts": 143,
+    "cant_to_cant_repealed_acts": 134,
+    "cantons_with_findings": 26
+  },
   "lean_verification": {
     "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
-    "total_findings": 490,
-    "proved_theorems": 490,
+    "total_findings": 637,
+    "proved_theorems": 637,
     "failed_batches": [],
-    "batch_files": 3,
-    "elapsed_s": 5.7
+    "batch_files": 4,
+    "elapsed_s": 6.2
+  },
+  "precision_audit": {
+    "reviewer_model": "grok-3-mini",
+    "total_audited": 131,
+    "total_confirmed": 115,
+    "overall_precision_pct": 87.8,
+    "by_class": [
+      {
+        "error_type": "impossible_date",
+        "published_total": 2,
+        "audited": 2,
+        "confirmed": 2,
+        "precision_pct": 100.0
+      },
+      {
+        "error_type": "multilingual_divergence",
+        "published_total": 55,
+        "audited": 25,
+        "confirmed": 23,
+        "precision_pct": 92.0
+      },
+      {
+        "error_type": "ref_future_break",
+        "published_total": 4,
+        "audited": 4,
+        "confirmed": 3,
+        "precision_pct": 75.0
+      },
+      {
+        "error_type": "ref_nonexistent_article",
+        "published_total": 59,
+        "audited": 25,
+        "confirmed": 24,
+        "precision_pct": 96.0
+      },
+      {
+        "error_type": "ref_repealed_act",
+        "published_total": 315,
+        "audited": 25,
+        "confirmed": 16,
+        "precision_pct": 64.0
+      },
+      {
+        "error_type": "ref_repealed_article",
+        "published_total": 116,
+        "audited": 25,
+        "confirmed": 24,
+        "precision_pct": 96.0
+      },
+      {
+        "error_type": "repeated_word",
+        "published_total": 86,
+        "audited": 25,
+        "confirmed": 23,
+        "precision_pct": 92.0
+      }
+    ],
+    "flagged_false_positives": [
+      {
+        "id": "CH00127",
+        "error_type": "multilingual_divergence",
+        "scope": "federal",
+        "jurisdiction": "CH",
+        "source_sr": "232.141",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Historical transitional provision (1978 deadlines)"
+      },
+      {
+        "id": "CH00591",
+        "error_type": "multilingual_divergence",
+        "scope": "cantonal",
+        "jurisdiction": "FR",
+        "source_sr": "122.0.21",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Valid linguistic citation style (FR 32s = 32 ff.); no repeal or nonexistence."
+      },
+      {
+        "id": "CH00588",
+        "error_type": "ref_future_break",
+        "scope": "cantonal",
+        "jurisdiction": "BE",
+        "source_sr": "152.221.111",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Citation in footnote/reference list only, not operative clause."
+      },
+      {
+        "id": "CH00584",
+        "error_type": "ref_nonexistent_article",
+        "scope": "cantonal",
+        "jurisdiction": "ZG",
+        "source_sr": "212.2",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Art. 89bis ZGB (SR 210) exists and is in force."
+      },
+      {
+        "id": "CH00294",
+        "error_type": "ref_repealed_act",
+        "scope": "cantonal",
+        "jurisdiction": "FR",
+        "source_sr": "411.0.11",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Citation inside repeal/amendment schedule (list of abrogated acts)."
+      },
+      {
+        "id": "CH00036",
+        "error_type": "ref_repealed_act",
+        "scope": "federal",
+        "jurisdiction": "CH",
+        "source_sr": "814.012",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Quoted operative text contains no citation to 747.224.141; parser misattribution"
+      },
+      {
+        "id": "CH00229",
+        "error_type": "ref_repealed_act",
+        "scope": "cantonal",
+        "jurisdiction": "BE",
+        "source_sr": "439.32-2",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Footnote-only reference list, not operative clause"
+      },
+      {
+        "id": "CH00410",
+        "error_type": "ref_repealed_act",
+        "scope": "cantonal",
+        "jurisdiction": "JU",
+        "source_sr": "837.021",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Citation only in footnotes, not operative clause of Art. 15"
+      },
+      {
+        "id": "CH00372",
+        "error_type": "ref_repealed_act",
+        "scope": "cantonal",
+        "jurisdiction": "GR",
+        "source_sr": "720.000",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Citation in footnote to transitional clause ('vor dem Inkrafttreten')"
+      },
+      {
+        "id": "CH00359",
+        "error_type": "ref_repealed_act",
+        "scope": "cantonal",
+        "jurisdiction": "FR",
+        "source_sr": "914.10.11",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Citation inside repeal schedule (Art. 39 abrogates listed acts)"
+      },
+      {
+        "id": "CH00367",
+        "error_type": "ref_repealed_act",
+        "scope": "cantonal",
+        "jurisdiction": "GR",
+        "source_sr": "350.100",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Citation appears only as footnote (37)"
+      },
+      {
+        "id": "CH00261",
+        "error_type": "ref_repealed_act",
+        "scope": "cantonal",
+        "jurisdiction": "FR",
+        "source_sr": "130.11",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Citation is inside repeal/amendment schedule listing prior acts."
+      },
+      {
+        "id": "CH00489",
+        "error_type": "ref_repealed_act",
+        "scope": "cantonal",
+        "jurisdiction": "ZH",
+        "source_sr": "818.17",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Footnote-only reference (4 SR 818.102.3), not operative clause."
+      },
+      {
+        "id": "CH00073",
+        "error_type": "ref_repealed_article",
+        "scope": "federal",
+        "jurisdiction": "CH",
+        "source_sr": "734.71",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Parser misattributed external StromVG citation as internal article."
+      },
+      {
+        "id": "CH00624",
+        "error_type": "repeated_word",
+        "scope": "cantonal",
+        "jurisdiction": "TG",
+        "source_sr": "188.31",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "'an an' is grammatically valid in 'von nun an an die'"
+      },
+      {
+        "id": "CH00630",
+        "error_type": "repeated_word",
+        "scope": "cantonal",
+        "jurisdiction": "VD",
+        "source_sr": "721.92",
+        "verdict": "FALSE_POSITIVE",
+        "reason": "Repeated word is valid dual-column table header entry"
+      }
+    ]
+  },
+  "wilson_estimate": {
+    "methodology": "Ground-truth-verified 400-clause stratified random audit (200 active domestic federal cross-referencing articles + 200 active cantonal cross-referencing articles, seed=20261209). Every defect counted in the sample is verified directly against Fedlex SPARQL/XML and cantonal repeal tables (including broader DE/FR/IT reference omissions and unlinked citations outside our strictest published rules), then extrapolated using 95% Wilson score confidence intervals.",
+    "caveat": "Because this grounded audit only counts mechanically verifiable defects (omitting implicit prose references like 'the aforementioned law' and unindexed cantonal-to-cantonal repeals in PDF-only cantons), it represents a conservative lower-bound estimate of total formal defects across Swiss law.",
+    "federal": {
+      "population_ref_articles": 22744,
+      "sample_n": 200,
+      "verified_defects": 0,
+      "rate_pct": 0.0,
+      "estimate": 0,
+      "wilson_95_ci": [
+        0,
+        429
+      ],
+      "sample_hits": []
+    },
+    "cantonal": {
+      "population_ref_articles": 62130,
+      "sample_n": 200,
+      "verified_defects": 1,
+      "rate_pct": 0.5,
+      "estimate": 311,
+      "wilson_95_ci": [
+        55,
+        1726
+      ],
+      "sample_hits": [
+        {
+          "jur": "BE",
+          "sr": "910.1",
+          "art": "1",
+          "reasons": [
+            "repealed_fed_sr:914.1",
+            "repealed_fed_sr:916.350.1"
+          ]
+        }
+      ]
+    },
+    "combined": {
+      "population_ref_articles": 84874,
+      "sample_n": 400,
+      "verified_defects": 1,
+      "rate_pct": 0.25,
+      "estimate": 311,
+      "wilson_95_ci": [
+        55,
+        2155
+      ]
+    }
   }
 }

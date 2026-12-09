@@ -1,0 +1,203 @@
+{
+  "reviewer_model": "grok-3-mini",
+  "total_audited": 131,
+  "total_confirmed": 115,
+  "overall_precision_pct": 87.8,
+  "by_class": [
+    {
+      "error_type": "impossible_date",
+      "published_total": 2,
+      "audited": 2,
+      "confirmed": 2,
+      "precision_pct": 100.0
+    },
+    {
+      "error_type": "multilingual_divergence",
+      "published_total": 55,
+      "audited": 25,
+      "confirmed": 23,
+      "precision_pct": 92.0
+    },
+    {
+      "error_type": "ref_future_break",
+      "published_total": 4,
+      "audited": 4,
+      "confirmed": 3,
+      "precision_pct": 75.0
+    },
+    {
+      "error_type": "ref_nonexistent_article",
+      "published_total": 59,
+      "audited": 25,
+      "confirmed": 24,
+      "precision_pct": 96.0
+    },
+    {
+      "error_type": "ref_repealed_act",
+      "published_total": 315,
+      "audited": 25,
+      "confirmed": 16,
+      "precision_pct": 64.0
+    },
+    {
+      "error_type": "ref_repealed_article",
+      "published_total": 116,
+      "audited": 25,
+      "confirmed": 24,
+      "precision_pct": 96.0
+    },
+    {
+      "error_type": "repeated_word",
+      "published_total": 86,
+      "audited": 25,
+      "confirmed": 23,
+      "precision_pct": 92.0
+    }
+  ],
+  "flagged_false_positives": [
+    {
+      "id": "CH00127",
+      "error_type": "multilingual_divergence",
+      "scope": "federal",
+      "jurisdiction": "CH",
+      "source_sr": "232.141",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Historical transitional provision (1978 deadlines)"
+    },
+    {
+      "id": "CH00591",
+      "error_type": "multilingual_divergence",
+      "scope": "cantonal",
+      "jurisdiction": "FR",
+      "source_sr": "122.0.21",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Valid linguistic citation style (FR 32s = 32 ff.); no repeal or nonexistence."
+    },
+    {
+      "id": "CH00588",
+      "error_type": "ref_future_break",
+      "scope": "cantonal",
+      "jurisdiction": "BE",
+      "source_sr": "152.221.111",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Citation in footnote/reference list only, not operative clause."
+    },
+    {
+      "id": "CH00584",
+      "error_type": "ref_nonexistent_article",
+      "scope": "cantonal",
+      "jurisdiction": "ZG",
+      "source_sr": "212.2",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Art. 89bis ZGB (SR 210) exists and is in force."
+    },
+    {
+      "id": "CH00294",
+      "error_type": "ref_repealed_act",
+      "scope": "cantonal",
+      "jurisdiction": "FR",
+      "source_sr": "411.0.11",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Citation inside repeal/amendment schedule (list of abrogated acts)."
+    },
+    {
+      "id": "CH00036",
+      "error_type": "ref_repealed_act",
+      "scope": "federal",
+      "jurisdiction": "CH",
+      "source_sr": "814.012",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Quoted operative text contains no citation to 747.224.141; parser misattribution"
+    },
+    {
+      "id": "CH00229",
+      "error_type": "ref_repealed_act",
+      "scope": "cantonal",
+      "jurisdiction": "BE",
+      "source_sr": "439.32-2",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Footnote-only reference list, not operative clause"
+    },
+    {
+      "id": "CH00410",
+      "error_type": "ref_repealed_act",
+      "scope": "cantonal",
+      "jurisdiction": "JU",
+      "source_sr": "837.021",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Citation only in footnotes, not operative clause of Art. 15"
+    },
+    {
+      "id": "CH00372",
+      "error_type": "ref_repealed_act",
+      "scope": "cantonal",
+      "jurisdiction": "GR",
+      "source_sr": "720.000",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Citation in footnote to transitional clause ('vor dem Inkrafttreten')"
+    },
+    {
+      "id": "CH00359",
+      "error_type": "ref_repealed_act",
+      "scope": "cantonal",
+      "jurisdiction": "FR",
+      "source_sr": "914.10.11",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Citation inside repeal schedule (Art. 39 abrogates listed acts)"
+    },
+    {
+      "id": "CH00367",
+      "error_type": "ref_repealed_act",
+      "scope": "cantonal",
+      "jurisdiction": "GR",
+      "source_sr": "350.100",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Citation appears only as footnote (37)"
+    },
+    {
+      "id": "CH00261",
+      "error_type": "ref_repealed_act",
+      "scope": "cantonal",
+      "jurisdiction": "FR",
+      "source_sr": "130.11",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Citation is inside repeal/amendment schedule listing prior acts."
+    },
+    {
+      "id": "CH00489",
+      "error_type": "ref_repealed_act",
+      "scope": "cantonal",
+      "jurisdiction": "ZH",
+      "source_sr": "818.17",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Footnote-only reference (4 SR 818.102.3), not operative clause."
+    },
+    {
+      "id": "CH00073",
+      "error_type": "ref_repealed_article",
+      "scope": "federal",
+      "jurisdiction": "CH",
+      "source_sr": "734.71",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Parser misattributed external StromVG citation as internal article."
+    },
+    {
+      "id": "CH00624",
+      "error_type": "repeated_word",
+      "scope": "cantonal",
+      "jurisdiction": "TG",
+      "source_sr": "188.31",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "'an an' is grammatically valid in 'von nun an an die'"
+    },
+    {
+      "id": "CH00630",
+      "error_type": "repeated_word",
+      "scope": "cantonal",
+      "jurisdiction": "VD",
+      "source_sr": "721.92",
+      "verdict": "FALSE_POSITIVE",
+      "reason": "Repeated word is valid dual-column table header entry"
+    }
+  ]
+}

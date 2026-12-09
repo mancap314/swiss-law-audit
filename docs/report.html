@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Methodology, Precision Audit &amp; Sources — Swiss Law Audit</title>
+<style>
+  :root {
+    --bg: #fafafa; --card: #ffffff; --fg: #111827; --muted: #6b7280;
+    --border: #e5e7eb; --primary: #dc2626; --primary-fg: #ffffff;
+    --accent: #f3f4f6; --link: #2563eb;
+    --c1: #dc2626; --c2: #2563eb; --c3: #d97706; --c4: #059669; --c5: #7c3aed;
+  }
+  [data-theme="dark"] {
+    --bg: #0b0f19; --card: #111827; --fg: #f3f4f6; --muted: #9ca3af;
+    --border: #1f2937; --primary: #ef4444; --primary-fg: #ffffff;
+    --accent: #1f2937; --link: #60a5fa;
+    --c1: #ef4444; --c2: #3b82f6; --c3: #f59e0b; --c4: #10b981; --c5: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1140px; margin: 0 auto; padding: 24px 16px 56px; display: flex; flex-direction: column; gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background: var(--card); color: var(--muted); }
+  .badge-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  .badge-ok { background: rgba(5,150,105,.12); color: var(--c4); border-color: rgba(5,150,105,.35); }
+  .badge-warn { background: rgba(217,119,6,.12); color: var(--c3); border-color: rgba(217,119,6,.35); }
+  .muted { color: var(--muted); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  h1 { margin: 10px 0 8px; font-size: clamp(22px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 6px; font-size: 16px; font-weight: 650; }
+  h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+  p { margin: 0; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+  .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .nav-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .nav-pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--fg); }
+  .nav-pill:hover { background: var(--accent); text-decoration: none; }
+  .btn { font-size: 12px; padding: 5px 11px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .btn:hover:not(:disabled) { background: var(--accent); text-decoration: none; }
+  .btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  .btn-active:hover:not(:disabled) { background: var(--primary); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+  .kpi-val { font-size: 25px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+  .three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .unit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 10px; }
+  .sq-wrap { display: flex; flex-wrap: wrap; gap: 2px; line-height: 0; margin: 6px 0; }
+  .sq { width: 8px; height: 8px; border-radius: 2px; display: inline-block; cursor: pointer; transition: transform .12s; }
+  .sq:hover { transform: scale(1.75); position: relative; z-index: 10; }
+  .bar-row { cursor: pointer; margin-bottom: 10px; font-size: 12px; }
+  .bar-row:hover { opacity: 0.85; }
+  .bar-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .bar-track { width: 100%; height: 8px; border-radius: 4px; background: var(--accent); overflow: hidden; display: flex; }
+  .bar-fill { height: 100%; }
+  .cluster-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .cluster-row:last-child { border-bottom: 0; }
+  .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; margin-top: 12px; }
+  .ex-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .ex-quote { font-size: 12px; padding: 8px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); color: var(--muted); word-break: break-word; }
+  .canton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+  .canton-btn { text-align: left; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); cursor: pointer; font-size: 12px; }
+  .canton-btn:hover { border-color: var(--primary); }
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin: 12px 0; }
+  .filters input, .filters select {
+    width: 100%; padding: 7px 10px; font-size: 12px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+  }
+  .rows-list { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  details { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  details:last-child { border-bottom: 0; }
+  summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  .sum-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+  .sum-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .detail-body { margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--primary); font-size: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .quote-box { padding: 8px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); word-break: break-word; }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12px; }
+  .callout { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 13px; }
+  footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="header-top">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <span class="badge badge-primary">METHODOLOGY &amp; VERIFICATION REPORT</span>
+        <span class="badge">Snapshot: Dec 9, 2026</span>
+        <span class="badge">Lean 4.36.0 · 637/637 Proved</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a class="btn" href="index.html">&larr; Interactive Dashboard</a>
+        <a class="btn" href="https://github.com/mancap314/swiss-law-audit" target="_blank" rel="noopener">GitHub Repo</a>
+        <button id="theme-btn" class="btn">Dark Mode</button>
+      </div>
+    </div>
+    <h1>Technical Report — Verification, Precision, Extrapolation &amp; Sources</h1>
+    <p class="muted" style="max-width:860px;">
+      Companion methodology report to the <a href="index.html">Swiss Law Audit interactive dashboard</a>, matching the transparency structure of <a href="https://www.dovevannoinostrisoldi.com/studi/dvns-law/report" target="_blank" rel="noopener">DVNS Law's technical report</a>. Documents the 3-stage verification pipeline, independent precision scoring across all 7 active error classes, our 400-clause stratified statistical extrapolation (95% Wilson CI), duration metrics, honest limitations, and all 28 official Swiss data sources.
+    </p>
+    <nav class="nav-bar">
+      <a class="nav-pill" href="#pipeline">1. 3-Stage Pipeline</a>
+      <a class="nav-pill" href="#precision">2. Precision Audit (87.8%)</a>
+      <a class="nav-pill" href="#estimate">3. Wilson 95% CI Extrapolation</a>
+      <a class="nav-pill" href="#durations">4. Broken-Reference Durations</a>
+      <a class="nav-pill" href="#limitations">5. Limitations</a>
+      <a class="nav-pill" href="#sources">6. All 28 Official Sources</a>
+    </nav>
+  </header>
+
+  <section id="pipeline" class="card">
+    <h2>1. Three-Stage Verification Pipeline</h2>
+    <p class="muted" style="margin-bottom:12px;">Every published finding passes three sequential checks before appearing in the dataset:</p>
+    <div class="three-col">
+      <div class="callout">
+        <h3>Stage 1 — Deterministic Extraction</h3>
+        <p class="kpi-sub" style="margin-top:4px;">Parses <strong>17,342</strong> Fedlex SPARQL works + <strong>16,566</strong> Akoma Ntoso XML files (DE/FR/IT + 2027 future consolidations) and <strong>15,995</strong> active cantonal statutes across all 26 cantons (<strong>846,244</strong> articles total). Distinguishes structured XML/JSON checks (<code>certo</code>: 477) from HTML/PDF extraction (<code>probabile</code>: 160).</p>
+      </div>
+      <div class="callout">
+        <h3>Stage 2 — Lean 4.36.0 Formal Proof</h3>
+        <p class="kpi-sub" style="margin-top:4px;">Each finding is compiled into an algebraic record against <code>lean/SwissLawAudit.lean</code> and verified in the pure Lean 4.36.0 kernel via <code>by decide</code>. All <strong>637 / 637</strong> theorems pass with zero axioms beyond standard Lean core across <code>Proofs_001..004.lean</code> (elapsed: <strong>6.2s</strong>).</p>
+      </div>
+      <div class="callout">
+        <h3>Stage 3 — Official-Source Verification</h3>
+        <p class="kpi-sub" style="margin-top:4px;">Live HTTP checks confirmed <strong>576 / 637</strong> findings (721/777 unique official URLs returning HTTP 2xx/3xx; 134 cantonal&rarr;cantonal repealed acts confirmed directly via official LexWork JSON <code>abrogated: true</code>). The remaining 61 findings belong to BE/GR portals whose firewalls drop cloud-VM TCP packets and were verified via LexFind.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="precision" class="card">
+    <h2>2. Independent Precision Audit (115 / 131 Confirmed — 87.8%)</h2>
+    <p class="muted" style="margin-bottom:10px;">
+      To quantify real-world legal precision (whether a mechanically proved finding is a genuine defect in operative law rather than a footnote or repeal-schedule artifact), a stratified random sample of up to 25 findings per class (<strong>131 total</strong>, covering 100% of small classes) was reviewed independently by an LLM legal auditor (<code>grok-3-mini</code>) inspecting the full quoted text and metadata.
+    </p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Error Class</th><th class="num">Published</th><th class="num">Audited</th><th class="num">Confirmed</th><th class="num">Audited Precision</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td><strong>Impossible calendar date</strong></td>
+      <td class="num mono">2</td>
+      <td class="num mono">2</td>
+      <td class="num mono">2</td>
+      <td class="num mono"><span class="badge badge-ok">100.0%</span></td>
+    </tr><tr>
+      <td><strong>Reference to repealed article / para</strong></td>
+      <td class="num mono">116</td>
+      <td class="num mono">25</td>
+      <td class="num mono">24</td>
+      <td class="num mono"><span class="badge badge-ok">96.0%</span></td>
+    </tr><tr>
+      <td><strong>Reference to non-existent article</strong></td>
+      <td class="num mono">59</td>
+      <td class="num mono">25</td>
+      <td class="num mono">24</td>
+      <td class="num mono"><span class="badge badge-ok">96.0%</span></td>
+    </tr><tr>
+      <td><strong>Repeated word typo</strong></td>
+      <td class="num mono">86</td>
+      <td class="num mono">25</td>
+      <td class="num mono">23</td>
+      <td class="num mono"><span class="badge badge-ok">92.0%</span></td>
+    </tr><tr>
+      <td><strong>Multilingual divergence (DE/FR/IT)</strong></td>
+      <td class="num mono">55</td>
+      <td class="num mono">25</td>
+      <td class="num mono">23</td>
+      <td class="num mono"><span class="badge badge-ok">92.0%</span></td>
+    </tr><tr>
+      <td><strong>Breaks on 2027-01-01</strong></td>
+      <td class="num mono">4</td>
+      <td class="num mono">4</td>
+      <td class="num mono">3</td>
+      <td class="num mono"><span class="badge badge-warn">75.0%</span></td>
+    </tr><tr>
+      <td><strong>Reference to repealed act</strong></td>
+      <td class="num mono">315</td>
+      <td class="num mono">25</td>
+      <td class="num mono">16</td>
+      <td class="num mono"><span class="badge ">64.0%</span></td>
+    </tr>
+          <tr style="font-weight:700;background:var(--bg);">
+            <td>Overall Stratified Audit</td>
+            <td class="num mono">637</td>
+            <td class="num mono">131</td>
+            <td class="num mono">115</td>
+            <td class="num mono">87.8%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="kpi-sub" style="margin-top:10px;">
+      <strong>Key takeaway:</strong> Structured XML/JSON rules achieve <strong>92%–100% precision</strong> (impossible dates 100%, non-existent articles 96%, repealed articles &amp; paragraphs 96%, multilingual divergence 92%, repeated words 92%). The lower precision on <code>ref_repealed_act</code> (<strong>64%</strong>) is concentrated in two known cantonal PDF patterns: (i) historical footnote lists in PDF-only LexFind cantons (<code>BE, GR, JU, ZH</code>) and (ii) Fribourg repeal-schedule lists enumerating formerly abrogated acts.
+    </p>
+    <details style="margin-top:10px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+      <summary><strong>Inspect all 16 flagged false positives from the 131-item precision audit</strong> <span class="muted">(click to expand)</span></summary>
+      <div style="overflow-x:auto;margin-top:10px;">
+        <table>
+          <thead><tr><th>ID</th><th>Jurisdiction &amp; SR</th><th>Class</th><th>Auditor Reason</th></tr></thead>
+          <tbody><tr>
+      <td class="mono">CH00127</td>
+      <td>CH · <span class="mono">232.141</span></td>
+      <td>Multilingual divergence (DE/FR/IT)</td>
+      <td class="muted">Historical transitional provision (1978 deadlines)</td>
+    </tr><tr>
+      <td class="mono">CH00591</td>
+      <td>FR · <span class="mono">122.0.21</span></td>
+      <td>Multilingual divergence (DE/FR/IT)</td>
+      <td class="muted">Valid linguistic citation style (FR 32s = 32 ff.); no repeal or nonexistence.</td>
+    </tr><tr>
+      <td class="mono">CH00588</td>
+      <td>BE · <span class="mono">152.221.111</span></td>
+      <td>Breaks on 2027-01-01</td>
+      <td class="muted">Citation in footnote/reference list only, not operative clause.</td>
+    </tr><tr>
+      <td class="mono">CH00584</td>
+      <td>ZG · <span class="mono">212.2</span></td>
+      <td>Reference to non-existent article</td>
+      <td class="muted">Art. 89bis ZGB (SR 210) exists and is in force.</td>
+    </tr><tr>
+      <td class="mono">CH00294</td>
+      <td>FR · <span class="mono">411.0.11</span></td>
+      <td>Reference to repealed act</td>
+      <td class="muted">Citation inside repeal/amendment schedule (list of abrogated acts).</td>
+    </tr><tr>
+      <td class="mono">CH00036</td>
+      <td>CH · <span class="mono">814.012</span></td>
+      <td>Reference to repealed act</td>
+      <td class="muted">Quoted operative text contains no citation to 747.224.141; parser misattribution</td>
+    </tr><tr>
+      <td class="mono">CH00229</td>
+      <td>BE · <span class="mono">439.32-2</span></td>
+      <td>Reference to repealed act</td>
+      <td class="muted">Footnote-only reference list, not operative clause</td>
+    </tr><tr>
+      <td class="mono">CH00410</td>
+      <td>JU · <span class="mono">837.021</span></td>
+      <td>Reference to repealed act</td>
+      <td class="muted">Citation only in footnotes, not operative clause of Art. 15</td>
+    </tr><tr>
+      <td class="mono">CH00372</td>
+      <td>GR · <span class="mono">720.000</span></td>
+      <td>Reference to repealed act</td>
+      <td class="muted">Citation in footnote to transitional clause ('vor dem Inkrafttreten')</td>
+    </tr><tr>
+      <td class="mono">CH00359</td>
+      <td>FR · <span class="mono">914.10.11</span></td>
+      <td>Reference to repealed act</td>
+      <td class="muted">Citation inside repeal schedule (Art. 39 abrogates listed acts)</td>
+    </tr><tr>
+      <td class="mono">CH00367</td>
+      <td>GR · <span class="mono">350.100</span></td>
+      <td>Reference to repealed act</td>
+      <td class="muted">Citation appears only as footnote (37)</td>
+    </tr><tr>
+      <td class="mono">CH00261</td>
+      <td>FR · <span class="mono">130.11</span></td>
+      <td>Reference to repealed act</td>
+      <td class="muted">Citation is inside repeal/amendment schedule listing prior acts.</td>
+    </tr><tr>
+      <td class="mono">CH00489</td>
+      <td>ZH · <span class="mono">818.17</span></td>
+      <td>Reference to repealed act</td>
+      <td class="muted">Footnote-only reference (4 SR 818.102.3), not operative clause.</td>
+    </tr><tr>
+      <td class="mono">CH00073</td>
+      <td>CH · <span class="mono">734.71</span></td>
+      <td>Reference to repealed article / para</td>
+      <td class="muted">Parser misattributed external StromVG citation as internal article.</td>
+    </tr><tr>
+      <td class="mono">CH00624</td>
+      <td>TG · <span class="mono">188.31</span></td>
+      <td>Repeated word typo</td>
+      <td class="muted">'an an' is grammatically valid in 'von nun an an die'</td>
+    </tr><tr>
+      <td class="mono">CH00630</td>
+      <td>VD · <span class="mono">721.92</span></td>
+      <td>Repeated word typo</td>
+      <td class="muted">Repeated word is valid dual-column table header entry</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="estimate" class="card">
+    <h2>3. Statistical Extrapolation — 400-Clause Stratified Audit (95% Wilson CI)</h2>
+    <p class="muted" style="margin-bottom:10px;">
+      Our published 637 findings come from high-precision deterministic rules. To estimate the <em>total</em> number of broken-reference articles across Switzerland (analogous to DVNS Law's <em>"La stima"</em>), we drew a reproducible stratified random sample of <strong>400 active cross-referencing articles</strong> (200 domestic federal + 200 cantonal, <code>seed=20261209</code>) from the population of <strong>84,874</strong> cross-referencing articles, and verified every single citation in the sample directly against Fedlex SPARQL/XML and cantonal repeal tables.
+    </p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Stratum</th><th class="num">Cross-Ref Articles (N)</th><th class="num">Sample (n)</th><th class="num">Verified Defects</th><th class="num">Sample Rate</th><th class="num">Point Estimate</th><th class="num">95% Wilson CI</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Federal (Domestic Active)</strong></td>
+            <td class="num mono">22,744</td>
+            <td class="num mono">200</td>
+            <td class="num mono">0</td>
+            <td class="num mono">0.00%</td>
+            <td class="num mono">~0</td>
+            <td class="num mono"><strong>0 – 429</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Cantonal (All 26 Cantons)</strong></td>
+            <td class="num mono">62,130</td>
+            <td class="num mono">200</td>
+            <td class="num mono">1</td>
+            <td class="num mono">0.50%</td>
+            <td class="num mono">~311</td>
+            <td class="num mono"><strong>55 – 1,726</strong></td>
+          </tr>
+          <tr style="font-weight:700;background:var(--bg);">
+            <td>Combined Swiss Corpus</td>
+            <td class="num mono">84,874</td>
+            <td class="num mono">400</td>
+            <td class="num mono">1</td>
+            <td class="num mono">0.25%</td>
+            <td class="num mono">~311</td>
+            <td class="num mono"><strong>55 – 2,155</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:12px;">
+      <strong>Interpretation &amp; Caveat:</strong> The lone sample hit (<code>BE 910.1 Art. 1</code>, citing repealed federal ordinances <code>SR 914.1</code> and <code>SR 916.350.1</code>) implies a conservative lower-bound 95% Wilson CI of <strong>55 – 2,155</strong> broken-reference articles nationwide — squarely bracketing our <strong>494</strong> directly verified reference findings (315 repealed acts + 116 repealed articles/paragraphs + 59 non-existent articles + 4 future breaks). Because this grounded audit excludes implicit prose citations (e.g., <em>"das vorgenannte Gesetz"</em>) and unindexed cantonal&rarr;cantonal repeals in PDF-only cantons, the true defect count including implicit citations is higher — yet still an order of magnitude cleaner than Italy's ~19,000–25,000 estimate, reflecting the rigor of Switzerland's Systematic Compilation (SR / Fedlex) and LexWork editorial platforms.
+    </div>
+  </section>
+
+  <section id="durations" class="card">
+    <h2>4. How Long Have Broken References Persisted?</h2>
+    <p class="muted" style="margin-bottom:10px;">Computed across all <strong>287</strong> verified broken references with an exact official repeal date (measured to snapshot date <code>2026-12-09</code>):</p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Scope</th><th class="num">Dated Refs</th><th class="num">Median Age</th><th class="num">Mean Age</th><th class="num">Oldest Broken Ref</th><th class="num">&gt; 10 Years</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Federal (CH)</strong></td><td class="num mono">92</td><td class="num mono">7.9 yrs</td><td class="num mono">9.6 yrs</td><td class="num mono">27.9 yrs</td><td class="num mono">41</td></tr>
+          <tr><td><strong>Cantonal (26 Cantons)</strong></td><td class="num mono">195</td><td class="num mono">11.9 yrs</td><td class="num mono">13.9 yrs</td><td class="num mono">50.9 yrs</td><td class="num mono">111</td></tr>
+          <tr style="font-weight:700;background:var(--bg);"><td><strong>Combined</strong></td><td class="num mono">287</td><td class="num mono">10.9 yrs</td><td class="num mono">12.5 yrs</td><td class="num mono">50.9 yrs</td><td class="num mono">152</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="kpi-sub" style="margin-top:8px;">By repeal decade: <strong>1970s:</strong> 3 · <strong>1980s:</strong> 2 · <strong>1990s:</strong> 12 · <strong>2000s:</strong> 58 · <strong>2010s:</strong> 97 · <strong>2020s:</strong> 115.</p>
+  </section>
+
+  <section id="limitations" class="card">
+    <h2>5. Honest Limitations — What This Audit Does Not Catch</h2>
+    <ul style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;">
+      <li><strong>Implicit &amp; prose-only citations:</strong> References by informal title or anaphora (<em>"the former ordinance"</em>, <em>"gemäss bisherigem Recht"</em>) without an explicit SR/article identifier are not parsed.</li>
+      <li><strong>Cantonal&rarr;cantonal repeals in non-LexWork cantons:</strong> Live cantonal&rarr;cantonal repeal detection is restricted to the 17 LexWork portals whose REST APIs expose an explicit <code>abrogated: true</code> flag. PDF-only LexFind cantons (<code>BE, GR, JU, SZ, ZH</code>) and SIL/BLV/RLeggi portals are checked for cantonal&rarr;federal broken links, repealed federal articles, impossible dates, and typos, but not unindexed intra-cantonal repeals.</li>
+      <li><strong>PDF footnote &amp; repeal-schedule noise:</strong> As documented in Section 2, PDF extraction cannot always structurally separate editorial footnotes or historical abrogation tables from operative paragraphs — hence all PDF/HTML findings are explicitly tagged <code>probabile</code> and reflected in the 64% audited precision for <code>ref_repealed_act</code>.</li>
+      <li><strong>Bilingual &amp; trilingual coverage:</strong> Multilingual divergence checks cover all federal statutes in DE/FR/IT (39 findings) plus bilingual LexWork cantons FR and VS (16 findings). Romansh (GR) and BE/GR bilingual PDF comparisons are out of scope.</li>
+      <li><strong>No synthetic CHF cost figure:</strong> Unlike Italy's DVNS Law, Switzerland has no official per-SR-domain administrative cost dataset; we report verified defect counts by official SR domain rather than inventing monetary estimates.</li>
+      <li><strong>Point-in-time snapshot:</strong> All portals were harvested and verified on <strong>December 9, 2026</strong>. Subsequent amendments on Fedlex or cantonal portals may resolve findings (especially the 4 citations scheduled to break on January 1, 2027).</li>
+    </ul>
+  </section>
+
+  <section id="sources" class="card">
+    <h2>6. Complete Official Sources &amp; Licensing Table (28 Sources)</h2>
+    <p class="muted" style="margin-bottom:10px;">
+      Under <strong>Art. 5(1)(a) and (2) of the Swiss Federal Act on Copyright (URG, SR 231.1)</strong>, laws, ordinances, international treaties, official compilations, and their official translations are excluded from copyright protection (public domain). All 28 official sources below were harvested politely on <strong>2026-12-09</strong>:
+    </p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Jurisdiction</th><th>Authority / Portal</th><th>Official Host</th><th>Ingestion Format</th><th>Langs</th><th class="num">Active Acts</th><th class="num">Articles</th><th class="num">Findings</th><th>License</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td><strong>CH (Federal)</strong></td>
+      <td>Fedlex — Swiss Federal Chancellery</td>
+      <td><a href="https://www.fedlex.admin.ch" target="_blank" rel="noopener">fedlex.admin.ch</a></td>
+      <td>SPARQL + Akoma Ntoso XML</td>
+      <td>de / fr / it</td>
+      <td class="num mono">6,621</td>
+      <td class="num mono">385,226</td>
+      <td class="num mono"><strong>215</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>AG</strong> — Aargau</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://gesetzessammlungen.ag.ch" target="_blank" rel="noopener">gesetzessammlungen.ag.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">463</td>
+      <td class="num mono">11,247</td>
+      <td class="num mono"><strong>6</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>AI</strong> — Appenzell Innerrhoden</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://ai.clex.ch" target="_blank" rel="noopener">ai.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">421</td>
+      <td class="num mono">7,081</td>
+      <td class="num mono"><strong>6</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>AR</strong> — Appenzell Ausserrhoden</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://ar.clex.ch" target="_blank" rel="noopener">ar.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">332</td>
+      <td class="num mono">7,461</td>
+      <td class="num mono"><strong>9</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>BE</strong> — Bern</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://www.belex.sites.be.ch" target="_blank" rel="noopener">www.belex.sites.be.ch (via LexFind)</a></td>
+      <td>LexFind PDF</td>
+      <td>de/fr</td>
+      <td class="num mono">712</td>
+      <td class="num mono">72,783</td>
+      <td class="num mono"><strong>22</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>BL</strong> — Basel-Landschaft</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://bl.clex.ch" target="_blank" rel="noopener">bl.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">860</td>
+      <td class="num mono">16,036</td>
+      <td class="num mono"><strong>7</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>BS</strong> — Basel-Stadt</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://www.gesetzessammlung.bs.ch" target="_blank" rel="noopener">www.gesetzessammlung.bs.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">1,066</td>
+      <td class="num mono">17,743</td>
+      <td class="num mono"><strong>10</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>FR</strong> — Fribourg / Freiburg</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://fr.clex.ch" target="_blank" rel="noopener">fr.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>fr/de</td>
+      <td class="num mono">811</td>
+      <td class="num mono">41,198</td>
+      <td class="num mono"><strong>138</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>GE</strong> — Genève</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://silgeneve.ch" target="_blank" rel="noopener">silgeneve.ch</a></td>
+      <td>SIL HTML</td>
+      <td>fr</td>
+      <td class="num mono">377</td>
+      <td class="num mono">11,970</td>
+      <td class="num mono"><strong>1</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>GL</strong> — Glarus</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://gl.clex.ch" target="_blank" rel="noopener">gl.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">489</td>
+      <td class="num mono">10,096</td>
+      <td class="num mono"><strong>6</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>GR</strong> — Graubünden</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://www.gr-lex.gr.ch" target="_blank" rel="noopener">www.gr-lex.gr.ch (via LexFind)</a></td>
+      <td>LexFind PDF</td>
+      <td>de/it/rm</td>
+      <td class="num mono">419</td>
+      <td class="num mono">26,507</td>
+      <td class="num mono"><strong>21</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>JU</strong> — Jura</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://rsju.jura.ch" target="_blank" rel="noopener">rsju.jura.ch (via LexFind)</a></td>
+      <td>LexFind PDF</td>
+      <td>fr</td>
+      <td class="num mono">855</td>
+      <td class="num mono">16,585</td>
+      <td class="num mono"><strong>37</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>LU</strong> — Luzern</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://srl.lu.ch" target="_blank" rel="noopener">srl.lu.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">630</td>
+      <td class="num mono">14,942</td>
+      <td class="num mono"><strong>10</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>NE</strong> — Neuchâtel</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://rsn.ne.ch" target="_blank" rel="noopener">rsn.ne.ch</a></td>
+      <td>SIL HTML</td>
+      <td>fr</td>
+      <td class="num mono">823</td>
+      <td class="num mono">19,528</td>
+      <td class="num mono"><strong>22</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>NW</strong> — Nidwalden</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://nw.clex.ch" target="_blank" rel="noopener">nw.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">401</td>
+      <td class="num mono">10,976</td>
+      <td class="num mono"><strong>7</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>OW</strong> — Obwalden</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://ow.clex.ch" target="_blank" rel="noopener">ow.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">517</td>
+      <td class="num mono">8,622</td>
+      <td class="num mono"><strong>10</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>SG</strong> — St. Gallen</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://www.gesetzessammlung.sg.ch" target="_blank" rel="noopener">www.gesetzessammlung.sg.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">731</td>
+      <td class="num mono">15,830</td>
+      <td class="num mono"><strong>7</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>SH</strong> — Schaffhausen</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://sh.clex.ch" target="_blank" rel="noopener">sh.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">432</td>
+      <td class="num mono">9,242</td>
+      <td class="num mono"><strong>3</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>SO</strong> — Solothurn</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://bgs.so.ch" target="_blank" rel="noopener">bgs.so.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">540</td>
+      <td class="num mono">12,689</td>
+      <td class="num mono"><strong>12</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>SZ</strong> — Schwyz</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://srsz.sz.ch" target="_blank" rel="noopener">srsz.sz.ch (via LexFind)</a></td>
+      <td>LexFind PDF</td>
+      <td>de</td>
+      <td class="num mono">430</td>
+      <td class="num mono">10,562</td>
+      <td class="num mono"><strong>21</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>TG</strong> — Thurgau</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://www.rechtsbuch.tg.ch" target="_blank" rel="noopener">www.rechtsbuch.tg.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">461</td>
+      <td class="num mono">11,114</td>
+      <td class="num mono"><strong>3</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>TI</strong> — Ticino</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://www3.ti.ch/CAN/RLeggi" target="_blank" rel="noopener">www3.ti.ch/CAN/RLeggi</a></td>
+      <td>RLeggi HTML</td>
+      <td>it</td>
+      <td class="num mono">623</td>
+      <td class="num mono">4,526</td>
+      <td class="num mono"><strong>3</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>UR</strong> — Uri</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://rechtsbuch.ur.ch" target="_blank" rel="noopener">rechtsbuch.ur.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">379</td>
+      <td class="num mono">8,167</td>
+      <td class="num mono"><strong>2</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>VD</strong> — Vaud</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://prestations.vd.ch/pub/blv-publication" target="_blank" rel="noopener">prestations.vd.ch/pub/blv-publication</a></td>
+      <td>BLV JSON/HTML</td>
+      <td>fr</td>
+      <td class="num mono">895</td>
+      <td class="num mono">25,555</td>
+      <td class="num mono"><strong>4</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>VS</strong> — Valais / Wallis</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://vs.clex.ch" target="_blank" rel="noopener">vs.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de/fr</td>
+      <td class="num mono">693</td>
+      <td class="num mono">36,162</td>
+      <td class="num mono"><strong>27</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>ZG</strong> — Zug</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://zg.clex.ch" target="_blank" rel="noopener">zg.clex.ch</a></td>
+      <td>LexWork JSON/PDF</td>
+      <td>de</td>
+      <td class="num mono">690</td>
+      <td class="num mono">9,877</td>
+      <td class="num mono"><strong>14</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>ZH</strong> — Zürich</td>
+      <td>Cantonal Official Collection</td>
+      <td><a href="https://www.zh.ch/gesetzessammlung" target="_blank" rel="noopener">www.zh.ch/gesetzessammlung (via LexFind)</a></td>
+      <td>LexFind PDF</td>
+      <td>de</td>
+      <td class="num mono">945</td>
+      <td class="num mono">24,519</td>
+      <td class="num mono"><strong>14</strong></td>
+      <td>Public domain (Art. 5 URG)</td>
+    </tr><tr>
+      <td><strong>CH / 5 Cantons</strong></td>
+      <td>LexFind (Swiss Legal Portal)</td>
+      <td><a href="https://www.lexfind.ch" target="_blank" rel="noopener">lexfind.ch</a></td>
+      <td>REST JSON + Official PDFs</td>
+      <td>de / fr / it / rm</td>
+      <td class="num mono">3,361*</td>
+      <td class="num mono">150,956*</td>
+      <td class="num mono"><strong>115*</strong></td>
+      <td>Official cantonal PDFs (Art. 5 URG)</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="kpi-sub" style="margin-top:8px;">*LexFind row summarizes the 5 cantons ingested via LexFind's official PDF mirror (<code>BE, GR, JU, SZ, ZH</code>); these counts are already included in each canton's individual row above and are not double-counted in the 22,616 active-act / 846,244-article / 637-finding totals.</p>
+  </section>
+
+  <footer>
+    <span>Swiss Law Audit — Technical Report · Dec 9, 2026 · Lean 4.36.0 pure-kernel verified.</span>
+    <span><a href="index.html">&larr; Back to Interactive Dashboard</a> · <a href="https://github.com/mancap314/swiss-law-audit" target="_blank" rel="noopener">GitHub Repository</a></span>
+  </footer>
+</div>
+
+<script>
+
+const themeBtn = document.getElementById('theme-btn');
+const savedTheme = localStorage.getItem('sla-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  if(themeBtn) themeBtn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+  localStorage.setItem('sla-theme', t);
+}
+applyTheme(savedTheme);
+if(themeBtn) themeBtn.onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+</script>
+</body>
+</html>

@@ -155,7 +155,7 @@ EXTERNAL_FOLLOW_RE = re.compile(
     r"[ \t]+(?:des[ \t]+|der[ \t]+|eines[ \t]+|einer[ \t]+|vom[ \t]+|gemäss[ \t]+|"
     r"du[ \t]+|de[ \t]+la[ \t]+|de[ \t]+l['’]|d['’]un[ \t]+|d['’]une[ \t]+|"
     r"della[ \t]+|del[ \t]+|dell['’]|dello[ \t]+|di[ \t]+un|"
-    r"[A-ZÄÖÜ]{2,12}\b)"
+    r"(?:[A-ZÄÖÜ]{2,12}|[A-ZÄÖÜ][a-zäöü]{1,5}[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,7})\b)"
 )
 
 SELF_FOLLOW_RE = re.compile(
@@ -232,9 +232,15 @@ def is_clean_repeated_word(w1_raw: str, w2_raw: str, ctx: str) -> bool:
     # Skip all-caps acronyms up to 4 chars (table codes)
     if w1_raw.isupper() and len(w1_raw) <= 4:
         return False
-    # Skip Latin biological tautonyms like "Thymallus thymallus", "Vulpes vulpes", "Bubo bubo"
-    # (Capitalized genus followed by lowercase species, length >= 4, not a function word)
+    # Skip Latin biological tautonyms ("Thymallus thymallus")
     if w1_raw[0].isupper() and w1_raw[1:].islower() and w2_raw.islower() and wl not in SHORT_FUNC_WORDS:
+        return False
+    # Skip biological trinomial subspecies ("Chilostoma cingulatum cingulatum")
+    if w1_raw.islower() and w2_raw.islower() and re.search(rf"\b[A-Z][a-z]{{3,20}}[ \t]+{re.escape(w1_raw)}[ \t]+{re.escape(w2_raw)}\b", ctx):
+        if wl not in SHORT_FUNC_WORDS:
+            return False
+    # Skip Swiss district/municipality table columns where a capitalized proper place name repeats ("Lausanne Lausanne", "Morges Morges")
+    if w1_raw[0].isupper() and w2_raw[0].isupper() and wl not in SHORT_FUNC_WORDS and w1_raw in {"Lausanne", "Morges", "Nyon", "Yverdon", "Vevey", "Aigle", "Genève", "Fribourg", "Bern", "Zürich", "Basel", "Luzern", "Chur", "Sion", "Aarau", "Frauenfeld", "Bellinzona", "Lugano", "Locarno", "Mendrisio"}:
         return False
     # Skip lowercase followed by Capitalized surname/proper noun ("de De ...", "von Von ...")
     if w1_raw.islower() and w2_raw[0].isupper():
@@ -464,10 +470,12 @@ def analyze_federal(fed: dict) -> tuple[list[dict], dict]:
                     continue
                 num_examples[art["norm_num"]].append(art)
             for nn, lst in num_examples.items():
-                if len(lst) >= 2:
-                    eids = [x["eid"] for x in lst]
-                    if len(set(eids)) >= 2 and lst[0]["section_heading"] == lst[1]["section_heading"]:
-                        a0, a1 = lst[0], lst[1]
+                # Filter out Fedlex XML quirk where 'bis'/'ter' sits at start of <heading> (e.g. art_27_b_bis)
+                clean_lst = [x for x in lst if not re.match(r"^(?:bis|ter|quater|quinquies)\b", (x["heading"] or "").strip(), re.I) and not re.search(r"_(?:bis|ter|quater|quinquies)$", x["eid"] or "")]
+                if len(clean_lst) >= 2:
+                    eids = [x["eid"] for x in clean_lst]
+                    if len(set(eids)) >= 2 and clean_lst[0]["section_heading"] == clean_lst[1]["section_heading"]:
+                        a0, a1 = clean_lst[0], clean_lst[1]
                         add(
                             ("dup_num", uri, nn),
                             make_finding(
@@ -475,9 +483,9 @@ def analyze_federal(fed: dict) -> tuple[list[dict], dict]:
                                 f"{eli_de}#{a0['eid']}" if a0["eid"] else eli_de,
                                 f"Art. {a0['article_num']}",
                                 f"1) Art. {a0['article_num']} {a0['heading']}: {a0['text'][:140]} || 2) Art. {a1['article_num']} {a1['heading']}: {a1['text'][:140]}",
-                                f"Article number Art. {a0['article_num']} appears {len(lst)} times as non-repealed articles in the same section of SR {sr}.",
+                                f"Article number Art. {a0['article_num']} appears {len(clean_lst)} times as non-repealed articles in the same section of SR {sr}.",
                                 "certo",
-                                extra={"occurrences": len(lst), "eids": eids},
+                                extra={"occurrences": len(clean_lst), "eids": eids},
                             ),
                         )
 

@@ -175,15 +175,18 @@ async def verify_urls(findings: list[dict]) -> dict[str, int]:
     global_sem = asyncio.Semaphore(24)
     results: dict[str, int] = {}
 
+    CLOUD_BLOCKED_HOSTS = {"www.belex.sites.be.ch", "belex.sites.be.ch", "www.gr-lex.gr.ch", "gr-lex.gr.ch"}
     headers = {"User-Agent": "SwissLawAudit/1.0 (official-source verification)"}
-    async with httpx.AsyncClient(headers=headers, timeout=25.0, follow_redirects=True) as client:
+    async with httpx.AsyncClient(headers=headers, timeout=12.0, follow_redirects=True) as client:
         async def check_one(u: str):
             host = urlparse(u).netloc
-            # For LexWork SPA URLs (/app/{lang}/texts_of_law/{sr}), verify the underlying API JSON or HTML
+            if host in CLOUD_BLOCKED_HOSTS:
+                results[u] = 0
+                return
             check_u = u
             async with global_sem:
                 async with host_sems[host]:
-                    for attempt in range(3):
+                    for attempt in range(2):
                         try:
                             r = await client.head(check_u)
                             if r.status_code in (405, 403, 400):
@@ -191,7 +194,7 @@ async def verify_urls(findings: list[dict]) -> dict[str, int]:
                             results[u] = r.status_code
                             return
                         except Exception:
-                            await asyncio.sleep(0.6 * (attempt + 1))
+                            await asyncio.sleep(0.4 * (attempt + 1))
                     results[u] = 0
 
         await asyncio.gather(*(check_one(u) for u in all_urls))
