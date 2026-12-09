@@ -1,0 +1,21 @@
+# Raw downloaded caches & intermediate databases (~1.5 GB — reproducible via scripts/01..03)
+data/fedlex_xml/
+data/fedlex_catalog.json
+data/fedlex_parsed.sqlite*
+data/cantonal/
+data/ref_*.py
+data/findings_raw.json
+data/stats_raw.json
+data/compact_payload.json
+data/artifact_*.json
+
+# Lean compiled artifacts (reproducible via scripts/06_lean_verify.py)
+lean/build/
+
+# Local Antigravity-themed preview copy (GitHub Pages uses standalone docs/index.html)
+dashboard/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
