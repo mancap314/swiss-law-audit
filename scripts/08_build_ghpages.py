@@ -128,6 +128,25 @@ SHARED_CSS = """
   .canton-path:hover { filter: brightness(1.08); stroke: var(--fg); stroke-width: 2.2; }
   .canton-lbl { font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; user-select: none; paint-order: stroke; stroke-width: 2.6px; stroke-linejoin: round; }
   .map-status { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; padding: 7px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); }
+  .comic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px 16px; margin-top: 12px; padding-bottom: 10px; }
+  .comic-bubble {
+    position: relative; background: var(--card); border: 2px solid var(--fg); border-radius: 16px;
+    padding: 14px 16px 13px; box-shadow: 4px 4px 0 var(--border);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .comic-bubble::before {
+    content: ""; position: absolute; left: 22px; bottom: -12px;
+    width: 0; height: 0; border-style: solid; border-width: 12px 12px 0 0;
+    border-color: var(--fg) transparent transparent transparent;
+  }
+  .comic-bubble::after {
+    content: ""; position: absolute; left: 24px; bottom: -8px;
+    width: 0; height: 0; border-style: solid; border-width: 9px 9px 0 0;
+    border-color: var(--card) transparent transparent transparent;
+  }
+  .comic-tag { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); }
+  .comic-body { font-size: 13px; line-height: 1.5; color: var(--fg); }
+  .comic-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 4px; font-size: 11.5px; color: var(--muted); }
   h2 { margin: 0 0 6px; font-size: 16px; font-weight: 650; }
   h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
   p { margin: 0; }
@@ -299,6 +318,65 @@ INDEX_HTML = """<!DOCTYPE html>
       <div class="kpi-sub">Formal Lean 4 Proofs</div>
       <div class="kpi-val">662 / 662</div>
       <div class="kpi-sub">100% pure-kernel <code>by decide</code> (6.2s)</div>
+    </div>
+  </section>
+
+  <section id="main-findings" class="card">
+    <div>
+      <h2>Main Findings</h2>
+      <p class="kpi-sub">Five standout defects proved in Lean 4 — from broken citations to 5× multilingual legal contradictions.</p>
+    </div>
+    <div class="comic-grid">
+      <div class="comic-bubble">
+        <div class="comic-tag">Reference to a Repealed Law</div>
+        <div class="comic-body">
+          The active Foreign Nationals and Integration Act (<code>SR 142.20</code>, Art. 41b) still points to <strong>ordinance SR 120.4, which was repealed on January 1, 2024</strong>.
+        </div>
+        <div class="comic-foot">
+          <span class="mono">CH00001 · Federal (CH)</span>
+          <a href="https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_41_b" target="_blank" rel="noopener">Official text &nearr;</a>
+        </div>
+      </div>
+      <div class="comic-bubble">
+        <div class="comic-tag">Reference to a Non-Existent Text</div>
+        <div class="comic-body">
+          The Federal Intelligence Ordinance (<code>SR 120.52</code>, Art. 6) cites <strong>Art. 13 BWIS — an article that never existed in SR 120</strong>.
+        </div>
+        <div class="comic-foot">
+          <span class="mono">CH00096 · Federal (CH)</span>
+          <a href="https://www.fedlex.admin.ch/eli/cc/2009/847/de#art_6" target="_blank" rel="noopener">Official text &nearr;</a>
+        </div>
+      </div>
+      <div class="comic-bubble">
+        <div class="comic-tag">Federal Linguistic Contradiction</div>
+        <div class="comic-body">
+          Under the Federal Semiconductor Topographies Act (<code>SR 231.2</code>, Art. 9 Abs. 2), IP protection for unregistered chip designs expires after <strong>2 years in German &amp; French, but 10 years in Italian</strong> — a 5× discrepancy in force since 1993.
+        </div>
+        <div class="comic-foot">
+          <span class="mono">CH00638 · Federal (DE/FR vs. IT)</span>
+          <a href="https://www.fedlex.admin.ch/eli/cc/1993/1828_1828_1828/it#art_9" target="_blank" rel="noopener">Official text &nearr;</a>
+        </div>
+      </div>
+      <div class="comic-bubble">
+        <div class="comic-tag">Cantonal Linguistic Contradiction</div>
+        <div class="comic-body">
+          In Valais’s Rent Conciliation Commission Ordinance (<code>VS 221.214</code>, Art. 1), members are paid <strong>CHF 50/hour in German, but CHF 100/hour in French</strong> — double the hourly pay depending on language.
+        </div>
+        <div class="comic-foot">
+          <span class="mono">CH00651 · Valais (DE vs. FR)</span>
+          <a href="https://vs.clex.ch/app/de/texts_of_law/221.214" target="_blank" rel="noopener">Official text &nearr;</a>
+        </div>
+      </div>
+      <div class="comic-bubble">
+        <div class="comic-tag">Modal Contradiction</div>
+        <div class="comic-body">
+          In the Federal Transport Safety Investigation Ordinance (<code>SR 742.161</code>, Art. 47 Abs. 5), submitting comments within 30 days is <strong>optional in German &amp; Italian (<em>können / possono</em>), but mandatory in French (<em>doivent</em>)</strong>.
+        </div>
+        <div class="comic-foot">
+          <span class="mono">CH00658 · Federal (DE/IT vs. FR)</span>
+          <a href="https://www.fedlex.admin.ch/eli/cc/2015/26/fr#art_47" target="_blank" rel="noopener">Official text &nearr;</a>
+        </div>
+      </div>
     </div>
   </section>
 
