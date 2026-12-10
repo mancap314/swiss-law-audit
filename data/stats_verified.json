@@ -1,12 +1,12 @@
 {
   "audit_date": "2026-12-09",
   "elapsed_s": 94.3,
-  "total_verified": 650,
+  "total_verified": 662,
   "dropped_quality": {
     "ref_nonexistent_article": 3
   },
   "dropped_dead_url": 0,
-  "live_url_verified_count": 589,
+  "live_url_verified_count": 601,
   "by_type": {
     "ref_repealed_act": 315,
     "ref_repealed_article": 116,
@@ -15,35 +15,36 @@
     "multilingual_divergence": 55,
     "repeated_word": 86,
     "impossible_date": 2,
-    "trilingual_numeric_contradiction": 13
+    "trilingual_numeric_contradiction": 20,
+    "trilingual_modal_contradiction": 5
   },
   "by_scope": {
-    "federal": 228,
-    "cantonal": 422
+    "federal": 233,
+    "cantonal": 429
   },
   "by_confidence": {
-    "certo": 490,
+    "certo": 502,
     "probabile": 160
   },
   "by_domain": {
-    "State, People & Authorities": 92,
-    "Private Law, Civil Procedure & Enforcement": 54,
-    "Criminal Law, Criminal Procedure & Execution": 48,
-    "Education, Science & Culture": 88,
+    "State, People & Authorities": 95,
+    "Private Law, Civil Procedure & Enforcement": 55,
+    "Criminal Law, Criminal Procedure & Execution": 49,
+    "Education, Science & Culture": 89,
     "National Defense": 31,
-    "Finance & Taxation": 40,
-    "Public Works, Energy & Transport": 87,
-    "Health, Labor & Social Security": 124,
+    "Finance & Taxation": 42,
+    "Public Works, Energy & Transport": 89,
+    "Health, Labor & Social Security": 126,
     "Economy & Technical Cooperation": 79,
     "Cantonal Systematic (RSG)": 1,
     "Other": 6
   },
   "by_lang": {
     "de": 353,
-    "fr": 237,
-    "it": 44,
-    "fr/de": 4,
-    "de/fr": 12
+    "fr": 240,
+    "it": 46,
+    "fr/de": 7,
+    "de/fr": 16
   },
   "durations": {
     "all": {
@@ -196,13 +197,14 @@
       "name": "Fribourg / Freiburg",
       "active_acts": 811,
       "articles": 41198,
-      "errors_total": 138,
+      "errors_total": 141,
       "by_type": {
         "ref_repealed_act": 125,
         "ref_repealed_article": 4,
         "ref_nonexistent_article": 2,
         "multilingual_divergence": 4,
-        "repeated_word": 3
+        "repeated_word": 3,
+        "trilingual_numeric_contradiction": 3
       },
       "sources": {
         "lexwork_json": 1434,
@@ -227,12 +229,13 @@
       "name": "Valais / Wallis",
       "active_acts": 693,
       "articles": 36162,
-      "errors_total": 27,
+      "errors_total": 31,
       "by_type": {
         "ref_repealed_article": 7,
         "ref_nonexistent_article": 4,
         "multilingual_divergence": 12,
-        "repeated_word": 4
+        "repeated_word": 4,
+        "trilingual_numeric_contradiction": 4
       },
       "sources": {
         "lexwork_json": 1386
@@ -628,8 +631,13 @@
     },
     "trilingual_numeric_contradiction": {
       "federal": 13,
+      "cantonal": 7,
+      "total": 20
+    },
+    "trilingual_modal_contradiction": {
+      "federal": 5,
       "cantonal": 0,
-      "total": 13
+      "total": 5
     }
   },
   "sub_metrics": {
@@ -641,17 +649,17 @@
   },
   "lean_verification": {
     "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
-    "total_findings": 650,
-    "proved_theorems": 650,
+    "total_findings": 662,
+    "proved_theorems": 662,
     "failed_batches": [],
     "batch_files": 4,
     "elapsed_s": 6.2
   },
   "precision_audit": {
     "reviewer_model": "grok-3-mini",
-    "total_audited": 144,
-    "total_confirmed": 128,
-    "overall_precision_pct": 88.9,
+    "total_audited": 156,
+    "total_confirmed": 140,
+    "overall_precision_pct": 89.7,
     "by_class": [
       {
         "error_type": "impossible_date",
@@ -704,9 +712,16 @@
       },
       {
         "error_type": "trilingual_numeric_contradiction",
-        "published_total": 13,
-        "audited": 13,
-        "confirmed": 13,
+        "published_total": 20,
+        "audited": 20,
+        "confirmed": 20,
+        "precision_pct": 100
+      },
+      {
+        "error_type": "trilingual_modal_contradiction",
+        "published_total": 5,
+        "audited": 5,
+        "confirmed": 5,
         "precision_pct": 100
       }
     ],

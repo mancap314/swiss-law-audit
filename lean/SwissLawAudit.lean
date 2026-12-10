@@ -113,6 +113,15 @@ structure NumericDivergenceCheck where
 def isNumericDivergence (c : NumericDivergenceCheck) : Bool :=
   c.valA != c.valB
 
+structure ModalContradictionCheck where
+  errorId   : String
+  modalityA : String
+  modalityB : String
+  deriving DecidableEq, Repr
+
+def isModalContradiction (c : ModalContradictionCheck) : Bool :=
+  c.modalityA != "" && c.modalityB != "" && c.modalityA != c.modalityB
+
 inductive FindingProof where
   | brokenRef (c : CrossRefCheck)
   | impossibleDate (c : ImpossibleDateCheck)
@@ -121,6 +130,7 @@ inductive FindingProof where
   | duplicateNumbering (c : DuplicateNumberCheck)
   | repeatedWord (c : RepeatedWordCheck)
   | numericDivergence (c : NumericDivergenceCheck)
+  | modalContradiction (c : ModalContradictionCheck)
   deriving DecidableEq, Repr
 
 def verifyFinding : FindingProof → Bool
@@ -131,6 +141,7 @@ def verifyFinding : FindingProof → Bool
   | .duplicateNumbering c     => isDuplicateNumbering c
   | .repeatedWord c           => isRepeatedWord c
   | .numericDivergence c      => isNumericDivergence c
+  | .modalContradiction c     => isModalContradiction c
 
 -- Sanity theorems verified at compile time
 theorem feb31_impossible : isImpossibleDate ⟨"TEST1", ⟨2024, 2, 31⟩⟩ = true := by decide

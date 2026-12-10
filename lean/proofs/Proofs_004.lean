@@ -51,3 +51,15 @@ theorem proof_CH00647 : verifyFinding (.numericDivergence ⟨"CH00647", "days", 
 theorem proof_CH00648 : verifyFinding (.numericDivergence ⟨"CH00648", "days", 15, 14⟩) = true := by decide
 theorem proof_CH00649 : verifyFinding (.numericDivergence ⟨"CH00649", "days", 15, 14⟩) = true := by decide
 theorem proof_CH00650 : verifyFinding (.numericDivergence ⟨"CH00650", "days", 15, 14⟩) = true := by decide
+theorem proof_CH00651 : verifyFinding (.numericDivergence ⟨"CH00651", "chf", 50, 100⟩) = true := by decide
+theorem proof_CH00652 : verifyFinding (.numericDivergence ⟨"CH00652", "chf", 15000, 15300⟩) = true := by decide
+theorem proof_CH00653 : verifyFinding (.numericDivergence ⟨"CH00653", "chf", 8880, 8800⟩) = true := by decide
+theorem proof_CH00654 : verifyFinding (.numericDivergence ⟨"CH00654", "days", 14, 15⟩) = true := by decide
+theorem proof_CH00655 : verifyFinding (.numericDivergence ⟨"CH00655", "days", 15, 14⟩) = true := by decide
+theorem proof_CH00656 : verifyFinding (.numericDivergence ⟨"CH00656", "days", 15, 14⟩) = true := by decide
+theorem proof_CH00657 : verifyFinding (.numericDivergence ⟨"CH00657", "days", 15, 14⟩) = true := by decide
+theorem proof_CH00658 : verifyFinding (.modalContradiction ⟨"CH00658", "PERMISSION", "OBLIGATION"⟩) = true := by decide
+theorem proof_CH00659 : verifyFinding (.modalContradiction ⟨"CH00659", "OBLIGATION", "PERMISSION"⟩) = true := by decide
+theorem proof_CH00660 : verifyFinding (.modalContradiction ⟨"CH00660", "PERMISSION", "OBLIGATION"⟩) = true := by decide
+theorem proof_CH00661 : verifyFinding (.modalContradiction ⟨"CH00661", "PERMISSION", "OBLIGATION"⟩) = true := by decide
+theorem proof_CH00662 : verifyFinding (.modalContradiction ⟨"CH00662", "PERMISSION", "OBLIGATION"⟩) = true := by decide

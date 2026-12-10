@@ -1,8 +1,8 @@
 {
   "reviewer_model": "grok-3-mini",
-  "total_audited": 144,
-  "total_confirmed": 128,
-  "overall_precision_pct": 88.9,
+  "total_audited": 156,
+  "total_confirmed": 140,
+  "overall_precision_pct": 89.7,
   "by_class": [
     {
       "error_type": "impossible_date",
@@ -55,9 +55,16 @@
     },
     {
       "error_type": "trilingual_numeric_contradiction",
-      "published_total": 13,
-      "audited": 13,
-      "confirmed": 13,
+      "published_total": 20,
+      "audited": 20,
+      "confirmed": 20,
+      "precision_pct": 100
+    },
+    {
+      "error_type": "trilingual_modal_contradiction",
+      "published_total": 5,
+      "audited": 5,
+      "confirmed": 5,
       "precision_pct": 100
     }
   ],

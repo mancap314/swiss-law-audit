@@ -26,7 +26,7 @@ jobs:
           mkdir -p lean/build
           lean -o lean/build/SwissLawAudit.olean lean/SwissLawAudit.lean
 
-      - name: Verify all 650 formal proof theorems
+      - name: Verify all 662 formal proof theorems
         run: |
           total=0
           for f in lean/proofs/Proofs_*.lean; do
@@ -36,4 +36,4 @@ jobs:
             total=$((total + count))
           done
           echo "Successfully verified $total theorems in pure Lean 4 kernel."
-          test "$total" -eq 650
+          test "$total" -eq 662

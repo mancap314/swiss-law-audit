@@ -4,7 +4,7 @@
 
 Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*errori logici nel diritto italiano*), this project applies deterministic static analysis (act, article, and paragraph `Abs./al./cpv.` levels), cantonal→cantonal live repeal checks, multilingual consistency verification (DE / FR / IT), live official-source URL checking, **Lean 4.36.0** pure-kernel theorem proving, scored independent precision validation, and a 400-clause 95% Wilson CI statistical extrapolation across the entire Swiss legislative corpus.
 
-> **Interactive Dashboard (all 650 verified errors):** [https://mancap314.github.io/swiss-law-audit/](https://mancap314.github.io/swiss-law-audit/)
+> **Interactive Dashboard (all 662 verified errors):** [https://mancap314.github.io/swiss-law-audit/](https://mancap314.github.io/swiss-law-audit/)
 > **Technical Report (methodology, precision audit, Wilson CI & 28 sources):** [https://mancap314.github.io/swiss-law-audit/report.html](https://mancap314.github.io/swiss-law-audit/report.html)
 
 ---
@@ -17,10 +17,10 @@ Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*e
 | **Federal Akoma Ntoso XML files parsed (DE/FR/IT + future)** | **16,566** (**385,226** articles across DE/FR/IT) |
 | **Cantonal active acts analyzed (all 26/26 cantons)** | **15,995** (**461,018** articles; all 26 cantons represented in findings) |
 | **Total legislative articles analyzed** | **846,244** |
-| **Verified errors published** | **650** (**228** federal · **422** cantonal; **490** certain · **160** probable) |
-| **Lean 4 formal theorems** | **650 / 650** (`by decide` in `lean/SwissLawAudit.lean` & `Proofs_001..004.lean`) |
-| **Live official URL check (HTTP 2xx/3xx)** | **589 / 650** (remaining 61 are BE/GR official portals verified via LexFind) |
-| **Independent precision audit** | **88.9%** (**128 / 144** confirmed across all 8 active classes; 92–100% on XML/JSON rules) |
+| **Verified errors published** | **662** (**233** federal · **429** cantonal; **502** certain · **160** probable) |
+| **Lean 4 formal theorems** | **662 / 662** (`by decide` in `lean/SwissLawAudit.lean` & `Proofs_001..004.lean`, CI-verified) |
+| **Live official URL check (HTTP 2xx/3xx)** | **601 / 662** (remaining 61 are BE/GR official portals verified via LexFind) |
+| **Independent precision audit** | **89.7%** (**140 / 156** confirmed across all 9 active classes; 92–100% on XML/JSON rules) |
 | **400-clause 95% Wilson CI extrapolation** | **55 – 2,155** broken-ref articles (Federal 0–429 · Cantonal 55–1,726 over 84,874 ref articles) |
 | **Median age of broken references** | **10.9 years** overall (**7.9 yrs** federal · **11.9 yrs** cantonal · max **50.9 yrs**) |
 | **Federal transitive citation-chain depth** | Median **826** acts / law (p90 **828**, p99 **834**; **59.8%** reach >10 acts; **6** obsolete deadlines) |
@@ -34,7 +34,8 @@ Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*e
 | **Repeated word typo** | **86** | 56 federal · 30 cantonal | **92.0%** (23/25) | `SR 170.512.1` Art. 30 FR (*Official Publications Ordinance!*): *"de la la FF"* |
 | **Reference to non-existent article** | **59** | 23 federal · 36 cantonal | **96.0%** (24/25) | `SR 120.52` Art. 6 → `Art. 13 BWIS` (never existed in SR 120) |
 | **Multilingual ref divergence (DE/FR/IT)** | **55** | 39 federal · 16 bilingual cantonal (FR/VS) | **92.0%** (23/25) | `SR 121.2` Art. 14: DE/IT cite **Art. 76**, whereas FR cites **Art. 75** |
-| **Trilingual numeric contradiction (DE/FR/IT)** | **13** | 13 federal (across 2,233 synced DE/FR/IT acts) | **100.0%** (13/13) | `SR 231.2` Art. 9 Abs. 2: **2 years** (DE/FR) vs. **10 years** (IT); `SR 747.301` Art. 64: **10 days** (DE) vs. **30 days** (FR/IT) |
+| **Multilingual numeric contradiction (DE/FR/IT)** | **20** | 13 federal · 7 cantonal (VS/FR) | **100.0%** (20/20) | `SR 231.2` Art. 9 Abs. 2: **2 years** (DE/FR) vs. **10 years** (IT); `VS 221.214`: **Fr. 50** (DE) vs. **Fr. 100** (FR) |
+| **Trilingual modal/obligation flip (DE/FR/IT)** | **5** | 5 federal (across 133,458 DE/FR/IT paragraphs) | **100.0%** (5/5) | `SR 742.161` Art. 47 Abs. 5: **können/possono** (optional) vs. **doivent** (mandatory) |
 | **Scheduled to break in 2027** | **4** | 2 federal · 2 cantonal | **75.0%** (3/4) | `SR 784.401.11` Art. 10 → `Art. 57 Abs. 1 RTVG` (repealed 2027-01-01) |
 | **Calendar-impossible date** | **2** | 0 federal · 2 cantonal | **100.0%** (2/2) | `BS 561.121` § 10 (*"31. Juni"*); `GL IV G/5/10` Art. 9 (*"31. September"*) |
 | **Duplicate article numbering** | **0** | 0 federal · 0 cantonal | — | Confirmed 0 genuine duplicates across 846,244 articles |
