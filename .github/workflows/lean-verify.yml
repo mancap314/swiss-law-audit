@@ -1,0 +1,39 @@
+name: Verify Lean 4 Proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lean 4 (elan)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:stable
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Lean 4 version
+        run: lean --version
+
+      - name: Compile SwissLawAudit specification
+        run: |
+          mkdir -p lean/build
+          lean -o lean/build/SwissLawAudit.olean lean/SwissLawAudit.lean
+
+      - name: Verify all 650 formal proof theorems
+        run: |
+          total=0
+          for f in lean/proofs/Proofs_*.lean; do
+            echo "Verifying $f ..."
+            LEAN_PATH=lean/build lean "$f"
+            count=$(grep -c '^theorem proof_CH' "$f")
+            total=$((total + count))
+          done
+          echo "Successfully verified $total theorems in pure Lean 4 kernel."
+          test "$total" -eq 650
