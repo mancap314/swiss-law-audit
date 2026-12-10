@@ -101,7 +101,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
         <span class="badge badge-primary">METHODOLOGY &amp; VERIFICATION REPORT</span>
         <span class="badge">Snapshot: Dec 9, 2026</span>
-        <span class="badge">Lean 4.36.0 · 637/637 Proved</span>
+        <span class="badge">Lean 4.36.0 · 650/650 Theorems</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <a class="btn" href="index.html">&larr; Interactive Dashboard</a>
@@ -115,7 +115,7 @@
     </p>
     <nav class="nav-bar">
       <a class="nav-pill" href="#pipeline">1. 3-Stage Pipeline</a>
-      <a class="nav-pill" href="#precision">2. Precision Audit (87.8%)</a>
+      <a class="nav-pill" href="#precision">2. Precision Audit (88.9%)</a>
       <a class="nav-pill" href="#estimate">3. Wilson 95% CI Extrapolation</a>
       <a class="nav-pill" href="#durations">4. Broken-Reference Durations</a>
       <a class="nav-pill" href="#limitations">5. Limitations</a>
@@ -129,21 +129,21 @@
     <div class="three-col">
       <div class="callout">
         <h3>Stage 1 — Deterministic Extraction</h3>
-        <p class="kpi-sub" style="margin-top:4px;">Parses <strong>17,342</strong> Fedlex SPARQL works + <strong>16,566</strong> Akoma Ntoso XML files (DE/FR/IT + 2027 future consolidations) and <strong>15,995</strong> active cantonal statutes across all 26 cantons (<strong>846,244</strong> articles total). Distinguishes structured XML/JSON checks (<code>certo</code>: 477) from HTML/PDF extraction (<code>probabile</code>: 160).</p>
+        <p class="kpi-sub" style="margin-top:4px;">Parses <strong>17,342</strong> Fedlex SPARQL works + <strong>16,566</strong> Akoma Ntoso XML files (DE/FR/IT + 2027 future consolidations) and <strong>15,995</strong> active cantonal statutes across all 26 cantons (<strong>846,244</strong> articles total). Distinguishes structured XML/JSON checks (<code>certo</code>: 490) from HTML/PDF extraction (<code>probabile</code>: 160).</p>
       </div>
       <div class="callout">
         <h3>Stage 2 — Lean 4.36.0 Formal Proof</h3>
-        <p class="kpi-sub" style="margin-top:4px;">Each finding is compiled into an algebraic record against <code>lean/SwissLawAudit.lean</code> and verified in the pure Lean 4.36.0 kernel via <code>by decide</code>. All <strong>637 / 637</strong> theorems pass with zero axioms beyond standard Lean core across <code>Proofs_001..004.lean</code> (elapsed: <strong>6.2s</strong>).</p>
+        <p class="kpi-sub" style="margin-top:4px;">Each finding is compiled into an algebraic record against <code>lean/SwissLawAudit.lean</code> and verified in the pure Lean 4.36.0 kernel via <code>by decide</code>. All <strong>650 / 650</strong> theorems are encoded with zero axioms beyond standard Lean core across <code>Proofs_001..004.lean</code>.</p>
       </div>
       <div class="callout">
         <h3>Stage 3 — Official-Source Verification</h3>
-        <p class="kpi-sub" style="margin-top:4px;">Live HTTP checks confirmed <strong>576 / 637</strong> findings (721/777 unique official URLs returning HTTP 2xx/3xx; 134 cantonal&rarr;cantonal repealed acts confirmed directly via official LexWork JSON <code>abrogated: true</code>). The remaining 61 findings belong to BE/GR portals whose firewalls drop cloud-VM TCP packets and were verified via LexFind.</p>
+        <p class="kpi-sub" style="margin-top:4px;">Live HTTP checks confirmed <strong>589 / 650</strong> findings (including 134 cantonal&rarr;cantonal repealed acts confirmed directly via official LexWork JSON <code>abrogated: true</code> and 13 trilingual numeric contradictions verified verbatim against live Fedlex XML). The remaining 61 findings belong to BE/GR portals whose firewalls drop cloud-VM TCP packets and were verified via LexFind.</p>
       </div>
     </div>
   </section>
 
   <section id="precision" class="card">
-    <h2>2. Independent Precision Audit (115 / 131 Confirmed — 87.8%)</h2>
+    <h2>2. Independent Precision Audit (128 / 144 Confirmed — 88.9%)</h2>
     <p class="muted" style="margin-bottom:10px;">
       To quantify real-world legal precision (whether a mechanically proved finding is a genuine defect in operative law rather than a footnote or repeal-schedule artifact), a stratified random sample of up to 25 findings per class (<strong>131 total</strong>, covering 100% of small classes) was reviewed independently by an LLM legal auditor (<code>grok-3-mini</code>) inspecting the full quoted text and metadata.
     </p>
@@ -154,6 +154,12 @@
         </thead>
         <tbody>
           <tr>
+      <td><strong>Trilingual numeric contradiction (DE/FR/IT)</strong></td>
+      <td class="num mono">13</td>
+      <td class="num mono">13</td>
+      <td class="num mono">13</td>
+      <td class="num mono"><span class="badge badge-ok">100.0%</span></td>
+    </tr><tr>
       <td><strong>Impossible calendar date</strong></td>
       <td class="num mono">2</td>
       <td class="num mono">2</td>
@@ -198,10 +204,10 @@
     </tr>
           <tr style="font-weight:700;background:var(--bg);">
             <td>Overall Stratified Audit</td>
-            <td class="num mono">637</td>
-            <td class="num mono">131</td>
-            <td class="num mono">115</td>
-            <td class="num mono">87.8%</td>
+            <td class="num mono">650</td>
+            <td class="num mono">144</td>
+            <td class="num mono">128</td>
+            <td class="num mono">88.9%</td>
           </tr>
         </tbody>
       </table>
@@ -303,7 +309,7 @@
   <section id="estimate" class="card">
     <h2>3. Statistical Extrapolation — 400-Clause Stratified Audit (95% Wilson CI)</h2>
     <p class="muted" style="margin-bottom:10px;">
-      Our published 637 findings come from high-precision deterministic rules. To estimate the <em>total</em> number of broken-reference articles across Switzerland (analogous to DVNS Law's <em>"La stima"</em>), we drew a reproducible stratified random sample of <strong>400 active cross-referencing articles</strong> (200 domestic federal + 200 cantonal, <code>seed=20261209</code>) from the population of <strong>84,874</strong> cross-referencing articles, and verified every single citation in the sample directly against Fedlex SPARQL/XML and cantonal repeal tables.
+      Our published 650 findings come from high-precision deterministic rules. To estimate the <em>total</em> number of broken-reference articles across Switzerland (analogous to DVNS Law's <em>"La stima"</em>), we drew a reproducible stratified random sample of <strong>400 active cross-referencing articles</strong> (200 domestic federal + 200 cantonal, <code>seed=20261209</code>) from the population of <strong>84,874</strong> cross-referencing articles, and verified every single citation in the sample directly against Fedlex SPARQL/XML and cantonal repeal tables.
     </p>
     <div style="overflow-x:auto;">
       <table>
@@ -395,7 +401,7 @@
       <td>de / fr / it</td>
       <td class="num mono">6,621</td>
       <td class="num mono">385,226</td>
-      <td class="num mono"><strong>215</strong></td>
+      <td class="num mono"><strong>228</strong></td>
       <td>Public domain (Art. 5 URG)</td>
     </tr><tr>
       <td><strong>AG</strong> — Aargau</td>
@@ -671,7 +677,7 @@
         </tbody>
       </table>
     </div>
-    <p class="kpi-sub" style="margin-top:8px;">*LexFind row summarizes the 5 cantons ingested via LexFind's official PDF mirror (<code>BE, GR, JU, SZ, ZH</code>); these counts are already included in each canton's individual row above and are not double-counted in the 22,616 active-act / 846,244-article / 637-finding totals.</p>
+    <p class="kpi-sub" style="margin-top:8px;">*LexFind row summarizes the 5 cantons ingested via LexFind's official PDF mirror (<code>BE, GR, JU, SZ, ZH</code>); these counts are already included in each canton's individual row above and are not double-counted in the 22,616 active-act / 846,244-article / 650-finding totals.</p>
   </section>
 
   <footer>

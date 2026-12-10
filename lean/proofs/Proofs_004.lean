@@ -38,3 +38,16 @@ theorem proof_CH00634 : verifyFinding (.repeatedWord ⟨"CH00634", "wesentlichst
 theorem proof_CH00635 : verifyFinding (.repeatedWord ⟨"CH00635", "über", "über"⟩) = true := by decide
 theorem proof_CH00636 : verifyFinding (.repeatedWord ⟨"CH00636", "und", "und"⟩) = true := by decide
 theorem proof_CH00637 : verifyFinding (.repeatedWord ⟨"CH00637", "vom", "vom"⟩) = true := by decide
+theorem proof_CH00638 : verifyFinding (.numericDivergence ⟨"CH00638", "years", 2, 10⟩) = true := by decide
+theorem proof_CH00639 : verifyFinding (.numericDivergence ⟨"CH00639", "days", 30, 10⟩) = true := by decide
+theorem proof_CH00640 : verifyFinding (.numericDivergence ⟨"CH00640", "weeks", 6, 8⟩) = true := by decide
+theorem proof_CH00641 : verifyFinding (.numericDivergence ⟨"CH00641", "months", 7, 6⟩) = true := by decide
+theorem proof_CH00642 : verifyFinding (.numericDivergence ⟨"CH00642", "years", 3, 2⟩) = true := by decide
+theorem proof_CH00643 : verifyFinding (.numericDivergence ⟨"CH00643", "years", 2, 3⟩) = true := by decide
+theorem proof_CH00644 : verifyFinding (.numericDivergence ⟨"CH00644", "days", 14, 15⟩) = true := by decide
+theorem proof_CH00645 : verifyFinding (.numericDivergence ⟨"CH00645", "days", 14, 15⟩) = true := by decide
+theorem proof_CH00646 : verifyFinding (.numericDivergence ⟨"CH00646", "days", 14, 15⟩) = true := by decide
+theorem proof_CH00647 : verifyFinding (.numericDivergence ⟨"CH00647", "days", 14, 15⟩) = true := by decide
+theorem proof_CH00648 : verifyFinding (.numericDivergence ⟨"CH00648", "days", 15, 14⟩) = true := by decide
+theorem proof_CH00649 : verifyFinding (.numericDivergence ⟨"CH00649", "days", 15, 14⟩) = true := by decide
+theorem proof_CH00650 : verifyFinding (.numericDivergence ⟨"CH00650", "days", 15, 14⟩) = true := by decide

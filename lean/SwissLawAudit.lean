@@ -103,6 +103,16 @@ structure RepeatedWordCheck where
 def isRepeatedWord (c : RepeatedWordCheck) : Bool :=
   c.word1 != "" && c.word1 == c.word2
 
+structure NumericDivergenceCheck where
+  errorId : String
+  unit    : String
+  valA    : Nat
+  valB    : Nat
+  deriving DecidableEq, Repr
+
+def isNumericDivergence (c : NumericDivergenceCheck) : Bool :=
+  c.valA != c.valB
+
 inductive FindingProof where
   | brokenRef (c : CrossRefCheck)
   | impossibleDate (c : ImpossibleDateCheck)
@@ -110,6 +120,7 @@ inductive FindingProof where
   | multilingualDivergence (c : MultilingualCheck)
   | duplicateNumbering (c : DuplicateNumberCheck)
   | repeatedWord (c : RepeatedWordCheck)
+  | numericDivergence (c : NumericDivergenceCheck)
   deriving DecidableEq, Repr
 
 def verifyFinding : FindingProof → Bool
@@ -119,6 +130,7 @@ def verifyFinding : FindingProof → Bool
   | .multilingualDivergence c => isMultilingualDivergence c
   | .duplicateNumbering c     => isDuplicateNumbering c
   | .repeatedWord c           => isRepeatedWord c
+  | .numericDivergence c      => isNumericDivergence c
 
 -- Sanity theorems verified at compile time
 theorem feb31_impossible : isImpossibleDate ⟨"TEST1", ⟨2024, 2, 31⟩⟩ = true := by decide

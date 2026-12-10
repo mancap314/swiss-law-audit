@@ -1,57 +1,64 @@
 {
   "reviewer_model": "grok-3-mini",
-  "total_audited": 131,
-  "total_confirmed": 115,
-  "overall_precision_pct": 87.8,
+  "total_audited": 144,
+  "total_confirmed": 128,
+  "overall_precision_pct": 88.9,
   "by_class": [
     {
       "error_type": "impossible_date",
       "published_total": 2,
       "audited": 2,
       "confirmed": 2,
-      "precision_pct": 100.0
+      "precision_pct": 100
     },
     {
       "error_type": "multilingual_divergence",
       "published_total": 55,
       "audited": 25,
       "confirmed": 23,
-      "precision_pct": 92.0
+      "precision_pct": 92
     },
     {
       "error_type": "ref_future_break",
       "published_total": 4,
       "audited": 4,
       "confirmed": 3,
-      "precision_pct": 75.0
+      "precision_pct": 75
     },
     {
       "error_type": "ref_nonexistent_article",
       "published_total": 59,
       "audited": 25,
       "confirmed": 24,
-      "precision_pct": 96.0
+      "precision_pct": 96
     },
     {
       "error_type": "ref_repealed_act",
       "published_total": 315,
       "audited": 25,
       "confirmed": 16,
-      "precision_pct": 64.0
+      "precision_pct": 64
     },
     {
       "error_type": "ref_repealed_article",
       "published_total": 116,
       "audited": 25,
       "confirmed": 24,
-      "precision_pct": 96.0
+      "precision_pct": 96
     },
     {
       "error_type": "repeated_word",
       "published_total": 86,
       "audited": 25,
       "confirmed": 23,
-      "precision_pct": 92.0
+      "precision_pct": 92
+    },
+    {
+      "error_type": "trilingual_numeric_contradiction",
+      "published_total": 13,
+      "audited": 13,
+      "confirmed": 13,
+      "precision_pct": 100
     }
   ],
   "flagged_false_positives": [
