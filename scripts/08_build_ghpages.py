@@ -10,13 +10,14 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-ROOT = Path("/home/antigravity/swiss-law-audit")
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 DOCS = ROOT / "docs"
 DOCS.mkdir(parents=True, exist_ok=True)
 
-findings = json.loads((DATA / "findings_verified.json").read_text())
-stats = json.loads((DATA / "stats_verified.json").read_text())
+findings = json.loads((DATA / "findings_verified.json").read_text(encoding="utf-8"))
+stats = json.loads((DATA / "stats_verified.json").read_text(encoding="utf-8"))
+swiss_map = json.loads((DATA / "swiss_cantons_svg.json").read_text(encoding="utf-8"))
 
 # Curated flagship examples (1 per active error class + separate Fed->Fed & Cant->Cant cards)
 SHOWCASE_IDS = [
@@ -111,7 +112,19 @@ SHARED_CSS = """
   .badge-warn { background: rgba(217,119,6,.12); color: var(--c3); border-color: rgba(217,119,6,.35); }
   .muted { color: var(--muted); }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
-  h1 { margin: 10px 0 8px; font-size: clamp(22px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.02em; }
+  h1 { margin: 0; font-size: clamp(22px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.02em; }
+  .title-row { display: flex; align-items: center; gap: 12px; margin: 10px 0 8px; }
+  .ch-flag { width: 34px; height: 34px; flex-shrink: 0; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 10px; }
+  .map-legend { display: flex; flex-direction: column; gap: 4px; min-width: 220px; }
+  .map-bar { height: 10px; border-radius: 999px; border: 1px solid var(--border); background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 25%, #bfdbfe 48%, #fca5a5 62%, #ef4444 80%, #b91c1c 100%); }
+  .map-legend-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .map-stage { position: relative; display: flex; justify-content: center; align-items: center; padding: 4px 0 2px; }
+  .map-svg { width: 100%; max-width: 640px; height: auto; display: block; overflow: visible; }
+  .canton-path { stroke: var(--card); stroke-width: 1.35; stroke-linejoin: round; cursor: pointer; transition: opacity .15s, filter .15s, stroke-width .15s; }
+  .canton-path:hover { filter: brightness(1.08); stroke: var(--fg); stroke-width: 2.2; }
+  .canton-lbl { font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; user-select: none; paint-order: stroke; stroke-width: 2.6px; stroke-linejoin: round; }
+  .map-status { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; padding: 7px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); }
   h2 { margin: 0 0 6px; font-size: 16px; font-weight: 650; }
   h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
   p { margin: 0; }
@@ -120,7 +133,7 @@ SHARED_CSS = """
   .header { border-bottom: 1px solid var(--border); padding-bottom: 18px; }
   .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
   .nav-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .nav-pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--fg); }
+  .nav-pill { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--fg); }
   .nav-pill:hover { background: var(--accent); text-decoration: none; }
   .btn { font-size: 12px; padding: 5px 11px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
   .btn:hover:not(:disabled) { background: var(--accent); text-decoration: none; }
@@ -208,11 +221,19 @@ INDEX_HTML = """<!DOCTYPE html>
         <button id="theme-btn" class="btn">Dark Mode</button>
       </div>
     </div>
-    <h1>Swiss Law Formal Consistency Check</h1>
+    <div class="title-row">
+      <svg class="ch-flag" viewBox="0 0 32 32" role="img" aria-label="Swiss flag" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="4" fill="#da291c"/>
+        <rect x="13" y="6" width="6" height="20" fill="#ffffff"/>
+        <rect x="6" y="13" width="20" height="6" fill="#ffffff"/>
+      </svg>
+      <h1>Swiss Law Formal Consistency Check</h1>
+    </div>
     <p class="muted" style="max-width:860px;">
       Inspired by <a href="https://www.dovevannoinostrisoldi.com/studi/dvns-law" target="_blank" rel="noopener">DVNS Law</a>, this audit checks cross-references (act, article, and paragraph level), 2027 scheduled repeals, calendar validity, drafting typos, and DE/FR/IT multilingual divergence across <strong>17,342 Swiss federal acts</strong> (Fedlex SPARQL + 16,566 Akoma Ntoso XML files) and <strong>15,995 active cantonal acts</strong> across all <strong>26 Swiss cantons</strong> (<strong>846,244 articles</strong>). Every finding is formally proved in <strong>Lean 4.36.0</strong> and independently precision-audited.
     </p>
     <nav class="nav-bar" aria-label="Page sections">
+      <a class="nav-pill" href="#canton-map">Canton Map</a>
       <a class="nav-pill" href="#unit-section">637 Unit Grid</a>
       <a class="nav-pill" href="#types">Error Classes</a>
       <a class="nav-pill" href="#examples">Annotated Examples</a>
@@ -224,6 +245,31 @@ INDEX_HTML = """<!DOCTYPE html>
       <a class="nav-pill" href="report.html">Full Report &nearr;</a>
     </nav>
   </header>
+
+  <section id="canton-map" class="card">
+    <div class="map-head">
+      <div>
+        <h2>Verified Errors by Swiss Canton (All 26/26 Cantons)</h2>
+        <p class="kpi-sub">Blue = fewest verified errors · Red = most verified errors (log scale). Click any canton to filter the explorer.</p>
+      </div>
+      <div class="map-legend">
+        <div class="map-bar" aria-hidden="true"></div>
+        <div class="map-legend-ticks">
+          <span><strong>1</strong> (GE)</span>
+          <span>~10</span>
+          <span>~30</span>
+          <span><strong>138</strong> (FR)</span>
+        </div>
+      </div>
+    </div>
+    <div class="map-stage">
+      <svg id="ch-map-svg" class="map-svg" role="img" aria-label="Map of Swiss cantons colored by verified legal errors"></svg>
+    </div>
+    <div id="map-status" class="map-status">
+      <span>Hover a canton for details, or click to inspect its verified errors in the explorer.</span>
+      <span class="mono muted">422 cantonal · 215 federal (CH) · 637 total</span>
+    </div>
+  </section>
 
   <section class="kpi-grid">
     <div class="card">
@@ -428,6 +474,7 @@ const STATS = __STATS_JSON__;
 const UNIT_GRID = __UNIT_GRID_JSON__;
 const SHOWCASE = __SHOWCASE_JSON__;
 const ROWS = __FULL_ROWS_JSON__;
+const SWISS_MAP = __SWISS_MAP_JSON__;
 
 __THEME_JS__
 
@@ -445,6 +492,97 @@ const PREC_MAP = {};
 (STATS.precision_audit?.by_class || []).forEach(p => { PREC_MAP[p.error_type] = p; });
 
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// 0. Interactive Swiss Canton Choropleth Map (Green -> Red, log scale)
+(function renderSwissMap(){
+  const svg = document.getElementById('ch-map-svg');
+  const statusEl = document.getElementById('map-status');
+  if (!svg || !SWISS_MAP || !SWISS_MAP.cantons) return;
+  svg.setAttribute('viewBox', SWISS_MAP.viewBox);
+
+  const byCanton = {};
+  (STATS.canton_breakdown || []).forEach(c => { byCanton[c.canton] = c; });
+  const counts = Object.values(byCanton).map(c => c.errors_total);
+  const minVal = Math.min(...counts, 1);
+  const maxVal = Math.max(...counts, 1);
+
+  // Diverging blue (#1d4ed8 -> #3b82f6 -> #bfdbfe) to red (#fca5a5 -> #ef4444 -> #b91c1c)
+  const stops = [
+    [0.00, [29, 78, 216]],
+    [0.25, [59, 130, 246]],
+    [0.48, [191, 219, 254]],
+    [0.62, [252, 165, 165]],
+    [0.80, [239, 68, 68]],
+    [1.00, [185, 28, 28]],
+  ];
+  function colorFor(n){
+    const t = Math.max(0, Math.min(1, Math.log(Math.max(n, 1) / minVal) / Math.log(maxVal / minVal)));
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [t0, c0] = stops[i], [t1, c1] = stops[i + 1];
+      if (t <= t1) {
+        const u = (t - t0) / (t1 - t0);
+        const r = Math.round(c0[0] + (c1[0] - c0[0]) * u);
+        const g = Math.round(c0[1] + (c1[1] - c0[1]) * u);
+        const b = Math.round(c0[2] + (c1[2] - c0[2]) * u);
+        return { fill: `rgb(${r},${g},${b})`, lum: 0.299 * r + 0.587 * g + 0.114 * b };
+      }
+    }
+    return { fill: 'rgb(220,38,38)', lum: 90 };
+  }
+
+  // Minor label offsets (px) for small or concave cantons
+  const lblOffset = {
+    BS: [-4, -9], BL: [2, 5], SO: [-8, 6], AI: [4, 4], AR: [-8, -6],
+    NW: [4, 3], OW: [-6, 2], ZG: [2, 1], GE: [-2, 3], SH: [0, -3],
+    SG: [8, 6], VD: [-10, 8], BE: [-4, 4], FR: [0, 4],
+  };
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const gPaths = document.createElementNS(NS, 'g');
+  const gLabels = document.createElementNS(NS, 'g');
+  const defaultStatus = statusEl.innerHTML;
+
+  Object.entries(SWISS_MAP.cantons).forEach(([code, geo]) => {
+    const info = byCanton[code] || { canton: code, name: code, errors_total: 0, active_acts: 0, articles: 0 };
+    const { fill, lum } = colorFor(info.errors_total);
+
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', geo.d);
+    path.setAttribute('class', 'canton-path');
+    path.setAttribute('fill', fill);
+    path.setAttribute('data-canton', code);
+
+    const title = document.createElementNS(NS, 'title');
+    title.textContent = `${code} — ${info.name}: ${info.errors_total} verified errors (${info.active_acts} active acts)`;
+    path.appendChild(title);
+
+    path.addEventListener('mouseenter', () => {
+      statusEl.innerHTML = `<span><strong>${code} — ${esc(info.name)}</strong>: <strong class="mono" style="color:var(--primary)">${info.errors_total}</strong> verified error${info.errors_total === 1 ? '' : 's'}</span><span class="mono muted">${info.active_acts.toLocaleString()} active acts · ${(info.articles || 0).toLocaleString()} articles · click to filter</span>`;
+    });
+    path.addEventListener('mouseleave', () => { statusEl.innerHTML = defaultStatus; });
+    path.addEventListener('click', () => {
+      document.getElementById('f-jur').value = code;
+      document.getElementById('f-scope').value = 'cantonal';
+      state.page = 1; renderRows();
+      document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
+    });
+    gPaths.appendChild(path);
+
+    const [dx, dy] = lblOffset[code] || [0, 0];
+    const txt = document.createElementNS(NS, 'text');
+    txt.setAttribute('x', geo.x + dx);
+    txt.setAttribute('y', geo.y + dy);
+    txt.setAttribute('class', 'canton-lbl');
+    txt.setAttribute('fill', lum > 155 ? '#111827' : '#ffffff');
+    txt.setAttribute('stroke', lum > 155 ? 'rgba(255,255,255,0.75)' : 'rgba(17,24,39,0.55)');
+    if (['BS','AI','AR','ZG','NW','OW','GE','SH'].includes(code)) txt.setAttribute('font-size', '8.5');
+    txt.textContent = code;
+    gLabels.appendChild(txt);
+  });
+
+  svg.appendChild(gPaths);
+  svg.appendChild(gLabels);
+})();
 
 // 1. Unit grid (637 squares)
 const ug = document.getElementById('unit-grid');
@@ -984,6 +1122,7 @@ final_index = (
     .replace("__UNIT_GRID_JSON__", json.dumps(unit_grid, ensure_ascii=False))
     .replace("__SHOWCASE_JSON__", json.dumps(showcase_items, ensure_ascii=False))
     .replace("__FULL_ROWS_JSON__", json.dumps(full_rows, ensure_ascii=False))
+    .replace("__SWISS_MAP_JSON__", json.dumps(swiss_map, ensure_ascii=False))
 )
 
 (DOCS / "index.html").write_text(final_index, encoding="utf-8")
