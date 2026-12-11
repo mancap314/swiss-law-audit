@@ -1,0 +1,28 @@
+name: Weekly Live Fedlex Quote-Drift Check
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'  # Every Monday at 07:00 UTC
+  workflow_dispatch:
+
+jobs:
+  quote-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run live Fedlex quote-drift verification
+        run: node scripts/check_quotes.mjs
+
+      - name: Upload quote-drift report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: quote-drift-report
+          path: data/quote_drift_report.json
+          retention-days: 90

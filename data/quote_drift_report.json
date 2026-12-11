@@ -1,0 +1,380 @@
+{
+  "checked_at": "2026-12-11T23:48:33.164Z",
+  "total_federal_checked": 237,
+  "matched": 204,
+  "drifted": 33,
+  "skipped": 0,
+  "match_rate_pct": 86.1,
+  "substantive_drifted": [],
+  "drifted_items": [
+    {
+      "id": "CH00007",
+      "sr": "172.222.1",
+      "art": "Art. 21",
+      "error_type": "ref_repealed_act",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2007/313/de#art_21"
+    },
+    {
+      "id": "CH00010",
+      "sr": "362.0",
+      "art": "Art. 34",
+      "error_type": "ref_repealed_act",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2013/179/de#art_34"
+    },
+    {
+      "id": "CH00040",
+      "sr": "142.31",
+      "art": "Art. 122",
+      "error_type": "ref_repealed_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_122"
+    },
+    {
+      "id": "CH00053",
+      "sr": "221.302.3",
+      "art": "Art. 51a",
+      "error_type": "ref_repealed_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2007/534/de#art_51_a"
+    },
+    {
+      "id": "CH00065",
+      "sr": "455.109.1",
+      "art": "Art. 11",
+      "error_type": "ref_repealed_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2008/609/de#art_11"
+    },
+    {
+      "id": "CH00077",
+      "sr": "742.141.1",
+      "art": "Art. 83e",
+      "error_type": "ref_repealed_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1983/1902_1902_1902/de#art_83_e"
+    },
+    {
+      "id": "CH00088",
+      "sr": "831.20",
+      "art": "Art. 64a",
+      "error_type": "ref_repealed_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_64_a"
+    },
+    {
+      "id": "CH00093",
+      "sr": "922.01",
+      "art": "Art. 10a",
+      "error_type": "ref_repealed_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1988/517_517_517/de#art_10_a"
+    },
+    {
+      "id": "CH00097",
+      "sr": "142.312",
+      "art": "Art. 59a",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1999/360/de#art_59_a"
+    },
+    {
+      "id": "CH00098",
+      "sr": "142.312",
+      "art": "Art. 59abis",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1999/360/de#art_59_a_bis"
+    },
+    {
+      "id": "CH00102",
+      "sr": "311.1",
+      "art": "Art. 19c",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2006/551/de#art_19_c"
+    },
+    {
+      "id": "CH00104",
+      "sr": "311.1",
+      "art": "Art. 28",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2006/551/de#art_28"
+    },
+    {
+      "id": "CH00105",
+      "sr": "341",
+      "art": "Art. 2",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1986/1934_1934_1934/de#art_2"
+    },
+    {
+      "id": "CH00106",
+      "sr": "341",
+      "art": "Art. 5",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1986/1934_1934_1934/de#art_5"
+    },
+    {
+      "id": "CH00107",
+      "sr": "341",
+      "art": "Art. 8",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1986/1934_1934_1934/de#art_8"
+    },
+    {
+      "id": "CH00108",
+      "sr": "360.1",
+      "art": "Art. 9",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2002/29/de#art_9"
+    },
+    {
+      "id": "CH00110",
+      "sr": "415.0",
+      "art": "Art. 36",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2012/460/de#art_36"
+    },
+    {
+      "id": "CH00112",
+      "sr": "725.116.2",
+      "art": "Art. 41",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1985/834_834_834/de#art_41"
+    },
+    {
+      "id": "CH00113",
+      "sr": "725.116.2",
+      "art": "Art. 41",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1985/834_834_834/de#art_41"
+    },
+    {
+      "id": "CH00115",
+      "sr": "837.2",
+      "art": "Art. 20",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2021/373/de#art_20"
+    },
+    {
+      "id": "CH00116",
+      "sr": "837.2",
+      "art": "Art. 20",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2021/373/de#art_20"
+    },
+    {
+      "id": "CH00117",
+      "sr": "837.2",
+      "art": "Art. 20",
+      "error_type": "ref_nonexistent_article",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2021/373/de#art_20"
+    },
+    {
+      "id": "CH00122",
+      "sr": "172.220.111.91",
+      "art": "Art. 12",
+      "error_type": "multilingual_divergence",
+      "substantive": false,
+      "failedLangs": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2017/794/fr#art_12"
+    },
+    {
+      "id": "CH00127",
+      "sr": "232.141",
+      "art": "Art. 133",
+      "error_type": "multilingual_divergence",
+      "substantive": false,
+      "failedLangs": [
+        "fr"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1977/2027_2027_2027/de#art_133"
+    },
+    {
+      "id": "CH00128",
+      "sr": "281.42",
+      "art": "Art. 105",
+      "error_type": "multilingual_divergence",
+      "substantive": false,
+      "failedLangs": [
+        "fr"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/36/425_433_469/it#art_105"
+    },
+    {
+      "id": "CH00140",
+      "sr": "642.116.2",
+      "art": "Art. 1",
+      "error_type": "multilingual_divergence",
+      "substantive": false,
+      "failedLangs": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1992/1797_1797_1797/it#art_1"
+    },
+    {
+      "id": "CH00141",
+      "sr": "730.01",
+      "art": "Art. 11",
+      "error_type": "multilingual_divergence",
+      "substantive": false,
+      "failedLangs": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2017/763/fr#art_11"
+    },
+    {
+      "id": "CH00148",
+      "sr": "832.102",
+      "art": "Art. 52b",
+      "error_type": "multilingual_divergence",
+      "substantive": false,
+      "failedLangs": [
+        "it"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/it#art_52_b"
+    },
+    {
+      "id": "CH00154",
+      "sr": "916.404.1",
+      "art": "Art. 14",
+      "error_type": "multilingual_divergence",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2021/751/fr#art_14"
+    },
+    {
+      "id": "CH00178",
+      "sr": "641.711",
+      "art": "Art. 127a",
+      "error_type": "repeated_word",
+      "substantive": false,
+      "failedLangs": [
+        "fr"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2012/856/fr#art_127_a"
+    },
+    {
+      "id": "CH00208",
+      "sr": "916.20",
+      "art": "Art. 94",
+      "error_type": "repeated_word",
+      "substantive": false,
+      "failedLangs": [
+        "de"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2018/682/de#art_94"
+    },
+    {
+      "id": "CH00209",
+      "sr": "916.310",
+      "art": "Art. 34",
+      "error_type": "repeated_word",
+      "substantive": false,
+      "failedLangs": [
+        "fr"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2025/723/fr#art_34"
+    },
+    {
+      "id": "CH00214",
+      "sr": "952.02",
+      "art": "Art. 48",
+      "error_type": "repeated_word",
+      "substantive": false,
+      "failedLangs": [
+        "fr"
+      ],
+      "url": "https://www.fedlex.admin.ch/eli/cc/2014/273/fr#art_48"
+    }
+  ]
+}
