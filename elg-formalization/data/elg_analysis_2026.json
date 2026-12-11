@@ -1,0 +1,64 @@
+{
+  "wealthCliffSingle": {
+    "at99999": {
+      "eligible": true,
+      "expenses": 45570,
+      "income": 27999,
+      "el": 17571
+    },
+    "at100000": {
+      "eligible": false,
+      "expenses": 0,
+      "income": 0,
+      "el": 0
+    }
+  },
+  "wealthCliffMarried": {
+    "at199999": {
+      "eligible": true,
+      "expenses": 65325,
+      "income": 46999,
+      "el": 18326
+    },
+    "at200000": {
+      "eligible": false,
+      "expenses": 0,
+      "income": 0,
+      "el": 0
+    }
+  },
+  "homeownerVsRenterParadox": {
+    "homeowner550kTotalWealth": {
+      "eligible": true,
+      "expenses": 26670,
+      "income": 61750,
+      "el": 0
+    },
+    "homeownerWithRentLike500k": {
+      "eligible": true,
+      "expenses": 45570,
+      "income": 61750,
+      "el": 0
+    },
+    "renter100kTotalWealth": {
+      "eligible": false,
+      "expenses": 0,
+      "income": 0,
+      "el": 0
+    }
+  },
+  "minimumElPovertyTrap": {
+    "at45569": {
+      "eligible": true,
+      "expenses": 45570,
+      "income": 45569,
+      "el": 3600
+    },
+    "at45570": {
+      "eligible": true,
+      "expenses": 45570,
+      "income": 45570,
+      "el": 0
+    }
+  }
+}

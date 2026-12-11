@@ -1,0 +1,167 @@
+{
+  "testedCases": 20,
+  "exactMatches": 20,
+  "diffsGt1Chf": 0,
+  "results": [
+    {
+      "case": "Single low-income below CHF 25 cliff",
+      "taxableIncomeFed": 17447,
+      "estvFedTaxChf": 0,
+      "leanExactChf": 0,
+      "leanRoundedChf": 0,
+      "diffChf": 0
+    },
+    {
+      "case": "Single low-income just above CHF 25 cliff",
+      "taxableIncomeFed": 20243,
+      "estvFedTaxChf": 39,
+      "leanExactChf": 38.5,
+      "leanRoundedChf": 39,
+      "diffChf": 0
+    },
+    {
+      "case": "Single near 43,500 rounding boundary",
+      "taxableIncomeFed": 46033,
+      "estvFedTaxChf": 295,
+      "leanExactChf": 295.2,
+      "leanRoundedChf": 295,
+      "diffChf": 0
+    },
+    {
+      "case": "Single near 76,200 rounding boundary",
+      "taxableIncomeFed": 76482,
+      "estvFedTaxChf": 1164,
+      "leanExactChf": 1164.38,
+      "leanRoundedChf": 1164,
+      "diffChf": 0
+    },
+    {
+      "case": "Single near 82,100 rounding boundary",
+      "taxableIncomeFed": 82562,
+      "estvFedTaxChf": 1529,
+      "leanExactChf": 1529.35,
+      "leanRoundedChf": 1529,
+      "diffChf": 0
+    },
+    {
+      "case": "Single mid-income (100k gross)",
+      "taxableIncomeFed": 85173,
+      "estvFedTaxChf": 1701,
+      "leanExactChf": 1700.95,
+      "leanRoundedChf": 1701,
+      "diffChf": 0
+    },
+    {
+      "case": "Single high-income (250k gross)",
+      "taxableIncomeFed": 219939,
+      "estvFedTaxChf": 15530,
+      "leanExactChf": 15530.15,
+      "leanRoundedChf": 15530,
+      "diffChf": 0
+    },
+    {
+      "case": "Single top bracket inversion (900k gross)",
+      "taxableIncomeFed": 812739,
+      "estvFedTaxChf": 93461,
+      "leanExactChf": 93460.5,
+      "leanRoundedChf": 93461,
+      "diffChf": 0
+    },
+    {
+      "case": "Single ultra-high (2M gross, 11.5% cap)",
+      "taxableIncomeFed": 1815939,
+      "estvFedTaxChf": 208829,
+      "leanExactChf": 208828.5,
+      "leanRoundedChf": 208829,
+      "diffChf": 0
+    },
+    {
+      "case": "Single parent 1 child (100k gross)",
+      "taxableIncomeFed": 77673,
+      "estvFedTaxChf": 621,
+      "leanExactChf": 621,
+      "leanRoundedChf": 621,
+      "diffChf": 0
+    },
+    {
+      "case": "Single parent 2 children (120k gross)",
+      "taxableIncomeFed": 87574,
+      "estvFedTaxChf": 739,
+      "leanExactChf": 739,
+      "leanRoundedChf": 739,
+      "diffChf": 0
+    },
+    {
+      "case": "Married low-income below CHF 25 cliff",
+      "taxableIncomeFed": 29867,
+      "estvFedTaxChf": 0,
+      "leanExactChf": 0,
+      "leanRoundedChf": 0,
+      "diffChf": 0
+    },
+    {
+      "case": "Married low-income above CHF 25 cliff",
+      "taxableIncomeFed": 35159,
+      "estvFedTaxChf": 54,
+      "leanExactChf": 54,
+      "leanRoundedChf": 54,
+      "diffChf": 0
+    },
+    {
+      "case": "Married dual-earner < 8,600 edge case (200k + 1k)",
+      "taxableIncomeFed": 168571,
+      "estvFedTaxChf": 7785,
+      "leanExactChf": 7785,
+      "leanRoundedChf": 7785,
+      "diffChf": 0
+    },
+    {
+      "case": "Married dual-earner (200k + 5k)",
+      "taxableIncomeFed": 169639,
+      "estvFedTaxChf": 7928,
+      "leanExactChf": 7928,
+      "leanRoundedChf": 7928,
+      "diffChf": 0
+    },
+    {
+      "case": "Married equal split (100k + 100k)",
+      "taxableIncomeFed": 153346,
+      "estvFedTaxChf": 5809,
+      "leanExactChf": 5809,
+      "leanRoundedChf": 5809,
+      "diffChf": 0
+    },
+    {
+      "case": "Married equal split peak penalty (200k + 200k)",
+      "taxableIncomeFed": 331678,
+      "estvFedTaxChf": 28988,
+      "leanExactChf": 28988,
+      "leanRoundedChf": 28988,
+      "diffChf": 0
+    },
+    {
+      "case": "Married single earner (200k + 0)",
+      "taxableIncomeFed": 169639,
+      "estvFedTaxChf": 7928,
+      "leanExactChf": 7928,
+      "leanRoundedChf": 7928,
+      "diffChf": 0
+    },
+    {
+      "case": "Married 2 children (150k + 80k)",
+      "taxableIncomeFed": 164666,
+      "estvFedTaxChf": 6752,
+      "leanExactChf": 6752,
+      "leanRoundedChf": 6752,
+      "diffChf": 0
+    },
+    {
+      "case": "Married top bracket inversion (1.2M + 0)",
+      "taxableIncomeFed": 1081639,
+      "estvFedTaxChf": 124384,
+      "leanExactChf": 124384,
+      "leanRoundedChf": 124384,
+      "diffChf": 0
+    }
+  ]
+}

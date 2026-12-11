@@ -44,3 +44,10 @@ jobs:
           echo "Verifying dbg-formalization/lean/DbgFormal.lean ..."
           lean dbg-formalization/lean/DbgFormal.lean
           echo "All DBG Art. 16-36 theorems verified in pure Lean 4 kernel."
+
+      - name: Verify ELG (SR 831.30) formalization theorems
+        if: hashFiles('elg-formalization/lean/ElgFormal.lean') != ''
+        run: |
+          echo "Verifying elg-formalization/lean/ElgFormal.lean ..."
+          lean elg-formalization/lean/ElgFormal.lean
+          echo "All ELG Art. 9-11 theorems verified in pure Lean 4 kernel."
