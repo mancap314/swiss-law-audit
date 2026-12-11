@@ -149,7 +149,7 @@
       <h1>Swiss Law Formal Consistency Check</h1>
     </div>
     <p class="muted" style="max-width:860px;">
-      Inspired by <a href="https://www.dovevannoinostrisoldi.com/studi/dvns-law" target="_blank" rel="noopener">DVNS Law</a>, this audit checks cross-references (act, article, and paragraph level), 2027 scheduled repeals, calendar validity, drafting typos, and DE/FR/IT multilingual divergence across <strong>17,342 Swiss federal acts</strong> (Fedlex SPARQL + 16,566 Akoma Ntoso XML files) and <strong>15,995 active cantonal acts</strong> across all <strong>26 Swiss cantons</strong> (<strong>846,244 articles</strong>). Every finding is formally proved in <strong>Lean 4.36.0</strong> and independently precision-audited.
+      Automated audit of <strong>846,244 articles</strong> across Swiss federal law and <strong>all 26 cantons</strong>: broken citations, impossible dates, and DE/FR/IT contradictions. All <strong id="hdr-total">662 findings</strong> are formally proved in <strong>Lean 4</strong> and independently precision-audited.
     </p>
     <nav class="nav-bar" aria-label="Page sections">
       <a class="nav-pill" href="#canton-map">Canton Map</a>
@@ -492,6 +492,8 @@ const TYPE_META = {
 
 const PREC_MAP = {};
 (STATS.precision_audit?.by_class || []).forEach(p => { PREC_MAP[p.error_type] = p; });
+const hdrTotal = document.getElementById('hdr-total');
+if (hdrTotal && STATS.total_verified) hdrTotal.textContent = `${STATS.total_verified} findings`;
 
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
