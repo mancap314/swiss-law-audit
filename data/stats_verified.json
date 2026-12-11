@@ -1,12 +1,12 @@
 {
   "audit_date": "2026-12-09",
   "elapsed_s": 94.3,
-  "total_verified": 662,
+  "total_verified": 666,
   "dropped_quality": {
     "ref_nonexistent_article": 3
   },
   "dropped_dead_url": 0,
-  "live_url_verified_count": 601,
+  "live_url_verified_count": 605,
   "by_type": {
     "ref_repealed_act": 315,
     "ref_repealed_article": 116,
@@ -16,14 +16,15 @@
     "repeated_word": 86,
     "impossible_date": 2,
     "trilingual_numeric_contradiction": 20,
-    "trilingual_modal_contradiction": 5
+    "trilingual_modal_contradiction": 5,
+    "broken_ingress": 4
   },
   "by_scope": {
-    "federal": 233,
+    "federal": 237,
     "cantonal": 429
   },
   "by_confidence": {
-    "certo": 502,
+    "certo": 506,
     "probabile": 160
   },
   "by_domain": {
@@ -32,7 +33,7 @@
     "Criminal Law, Criminal Procedure & Execution": 49,
     "Education, Science & Culture": 89,
     "National Defense": 31,
-    "Finance & Taxation": 42,
+    "Finance & Taxation": 46,
     "Public Works, Energy & Transport": 89,
     "Health, Labor & Social Security": 126,
     "Economy & Technical Cooperation": 79,
@@ -40,7 +41,7 @@
     "Other": 6
   },
   "by_lang": {
-    "de": 353,
+    "de": 357,
     "fr": 240,
     "it": 46,
     "fr/de": 7,
@@ -638,6 +639,11 @@
       "federal": 5,
       "cantonal": 0,
       "total": 5
+    },
+    "broken_ingress": {
+      "federal": 4,
+      "cantonal": 0,
+      "total": 4
     }
   },
   "sub_metrics": {
@@ -649,17 +655,17 @@
   },
   "lean_verification": {
     "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
-    "total_findings": 662,
-    "proved_theorems": 662,
+    "total_findings": 666,
+    "proved_theorems": 666,
     "failed_batches": [],
     "batch_files": 4,
     "elapsed_s": 6.2
   },
   "precision_audit": {
     "reviewer_model": "grok-3-mini",
-    "total_audited": 156,
-    "total_confirmed": 140,
-    "overall_precision_pct": 89.7,
+    "total_audited": 160,
+    "total_confirmed": 144,
+    "overall_precision_pct": 90,
     "by_class": [
       {
         "error_type": "impossible_date",
@@ -722,6 +728,13 @@
         "published_total": 5,
         "audited": 5,
         "confirmed": 5,
+        "precision_pct": 100
+      },
+      {
+        "error_type": "broken_ingress",
+        "published_total": 4,
+        "audited": 4,
+        "confirmed": 4,
         "precision_pct": 100
       }
     ],
@@ -920,5 +933,10 @@
         2155
       ]
     }
+  },
+  "fedlex_footnote_triage": {
+    "federal_ref_repealed_total": 95,
+    "unflagged_on_fedlex": 88,
+    "noted_in_fedlex_footnote": 7
   }
 }

@@ -105,7 +105,8 @@
     "source_url_http": 200,
     "target_url_http": 200,
     "verified_official": true,
-    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check"
+    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check",
+    "fedlex_footnote_noted": true
   },
   {
     "error_type": "ref_repealed_act",
@@ -132,7 +133,8 @@
     "source_url_http": 200,
     "target_url_http": 200,
     "verified_official": true,
-    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check"
+    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check",
+    "fedlex_footnote_noted": true
   },
   {
     "error_type": "ref_repealed_act",
@@ -240,7 +242,8 @@
     "source_url_http": 200,
     "target_url_http": 200,
     "verified_official": true,
-    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check"
+    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check",
+    "fedlex_footnote_noted": true
   },
   {
     "error_type": "ref_repealed_act",
@@ -969,7 +972,8 @@
     "source_url_http": 200,
     "target_url_http": 200,
     "verified_official": true,
-    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check"
+    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check",
+    "fedlex_footnote_noted": true
   },
   {
     "error_type": "ref_repealed_act",
@@ -1878,7 +1882,8 @@
     "source_url_http": 200,
     "target_url_http": 200,
     "verified_official": true,
-    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check"
+    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check",
+    "fedlex_footnote_noted": true
   },
   {
     "error_type": "ref_repealed_article",
@@ -2077,7 +2082,8 @@
     "source_url_http": 200,
     "target_url_http": 200,
     "verified_official": true,
-    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check"
+    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check",
+    "fedlex_footnote_noted": true
   },
   {
     "error_type": "ref_repealed_article",
@@ -2569,7 +2575,8 @@
     "source_url_http": 200,
     "target_url_http": 200,
     "verified_official": true,
-    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check"
+    "verification_method": "Fedlex Akoma Ntoso XML + SPARQL JOLux + live ELI check",
+    "fedlex_footnote_noted": true
   },
   {
     "error_type": "ref_repealed_article",
@@ -19164,5 +19171,125 @@
     "target_url_http": 200,
     "verified_official": true,
     "verification_method": "Fedlex Akoma Ntoso XML (DE/FR/IT synced) + manual verbatim verification"
+  },
+  {
+    "error_type": "broken_ingress",
+    "scope": "federal",
+    "jurisdiction": "CH",
+    "lang": "de",
+    "source_sr": "613.11",
+    "source_title": "Verordnung über die Festsetzung der Finanzkraft der Kantone für die Jahre 2006 und 2007",
+    "source_url": "https://www.fedlex.admin.ch/eli/cc/2005/710/de",
+    "source_art": "Ingress",
+    "target_sr": "613.1",
+    "target_title": "Bundesgesetz vom 19. Juni 1959 über den Finanzausgleich unter den Kantonen",
+    "target_url": "https://www.fedlex.admin.ch/eli/cc/1959/913_943_949/de",
+    "target_art": "Repealed enabling act",
+    "repeal_date": "2008-01-01",
+    "repeal_note": "Sole enabling act SR 613.1 repealed 2008-01-01",
+    "broken_days": 6920,
+    "quote": "Der Schweizerische Bundesrat, gestützt auf die Artikel 2–4 des Bundesgesetzes vom 19. Juni 1959 über den Finanzausgleich unter den Kantonen, verordnet:",
+    "explanation": "Active federal ordinance SR 613.11 rests solely on SR 613.1 (Art. 2–4), which was repealed on 2008-01-01 — leaving the ordinance orphaned with no live statutory basis in its Ingress.",
+    "confidence": "certo",
+    "extra": {
+      "status": "ALL_BASES_REPEALED",
+      "has_siehe_heute": false
+    },
+    "id": "CH00663",
+    "domain": "Finance & Taxation",
+    "source_url_http": 200,
+    "target_url_http": 200,
+    "verified_official": true,
+    "verification_method": "Fedlex Akoma Ntoso <preamble> XML + SPARQL JOLux repeal verification"
+  },
+  {
+    "error_type": "broken_ingress",
+    "scope": "federal",
+    "jurisdiction": "CH",
+    "lang": "de",
+    "source_sr": "641.912.11",
+    "source_title": "Verordnung des EFD über die Verzinsung ausstehender EU-Steuerrückbehaltsbeträge",
+    "source_url": "https://www.fedlex.admin.ch/eli/cc/2005/405/de",
+    "source_art": "Ingress",
+    "target_sr": "641.91",
+    "target_title": "Zinsbesteuerungsgesetz vom 17. Dezember 2004 (ZBStG)",
+    "target_url": "https://www.fedlex.admin.ch/eli/cc/2005/391/de",
+    "target_art": "Repealed enabling act",
+    "repeal_date": "2026-07-01",
+    "repeal_note": "Sole enabling act SR 641.91 repealed 2026-07-01",
+    "broken_days": 164,
+    "quote": "Das Eidgenössische Finanzdepartement, gestützt auf Artikel 5 Absatz 4 des Zinsbesteuerungsgesetzes vom 17. Dezember 2004 (ZBStG), verordnet:",
+    "explanation": "Active EFD ordinance SR 641.912.11 rests solely on SR 641.91 (ZBStG Art. 5 Abs. 4), which was repealed on 2026-07-01 — leaving the ordinance with no live statutory basis in its Ingress.",
+    "confidence": "certo",
+    "extra": {
+      "status": "ALL_BASES_REPEALED",
+      "has_siehe_heute": false
+    },
+    "id": "CH00664",
+    "domain": "Finance & Taxation",
+    "source_url_http": 200,
+    "target_url_http": 200,
+    "verified_official": true,
+    "verification_method": "Fedlex Akoma Ntoso <preamble> XML + SPARQL JOLux repeal verification"
+  },
+  {
+    "error_type": "broken_ingress",
+    "scope": "federal",
+    "jurisdiction": "CH",
+    "lang": "de",
+    "source_sr": "641.912.21",
+    "source_title": "Verordnung des EFD über den Schlüssel zur Verteilung des Kantonsanteils am EU-Steuerrückbehalt auf die Kantone",
+    "source_url": "https://www.fedlex.admin.ch/eli/cc/2006/373/de",
+    "source_art": "Ingress",
+    "target_sr": "641.91",
+    "target_title": "Zinsbesteuerungsgesetz vom 17. Dezember 2004 (ZBStG)",
+    "target_url": "https://www.fedlex.admin.ch/eli/cc/2005/391/de",
+    "target_art": "Repealed enabling act",
+    "repeal_date": "2026-07-01",
+    "repeal_note": "Sole enabling act SR 641.91 repealed 2026-07-01",
+    "broken_days": 164,
+    "quote": "Das Eidgenössische Finanzdepartement, gestützt auf Artikel 11 Absatz 2 des Zinsbesteuerungsgesetzes vom 17. Dezember 2004, verordnet:",
+    "explanation": "Active EFD ordinance SR 641.912.21 rests solely on SR 641.91 (ZBStG Art. 11 Abs. 2), which was repealed on 2026-07-01 — leaving the ordinance with no live statutory basis in its Ingress.",
+    "confidence": "certo",
+    "extra": {
+      "status": "ALL_BASES_REPEALED",
+      "has_siehe_heute": false
+    },
+    "id": "CH00665",
+    "domain": "Finance & Taxation",
+    "source_url_http": 200,
+    "target_url_http": 200,
+    "verified_official": true,
+    "verification_method": "Fedlex Akoma Ntoso <preamble> XML + SPARQL JOLux repeal verification"
+  },
+  {
+    "error_type": "broken_ingress",
+    "scope": "federal",
+    "jurisdiction": "CH",
+    "lang": "de",
+    "source_sr": "672.45",
+    "source_title": "Verordnung des EFD über die Verzinsung ausstehender Quellensteuerbeträge",
+    "source_url": "https://www.fedlex.admin.ch/eli/cc/2013/7/de",
+    "source_art": "Ingress",
+    "target_sr": "672.4",
+    "target_title": "Bundesgesetz vom 15. Juni 2012 über die internationale Quellenbesteuerung (IQG)",
+    "target_url": "https://www.fedlex.admin.ch/eli/cc/2013/6/de",
+    "target_art": "Repealed enabling act",
+    "repeal_date": "2026-07-01",
+    "repeal_note": "Sole enabling act SR 672.4 repealed 2026-07-01",
+    "broken_days": 164,
+    "quote": "Das Eidgenössische Finanzdepartement (EFD), gestützt auf Artikel 24 Absatz 2 des Bundesgesetzes vom 15. Juni 2012 über die internationale Quellenbesteuerung (IQG), verordnet:",
+    "explanation": "Active EFD ordinance SR 672.45 rests solely on SR 672.4 (IQG Art. 24 Abs. 2), which was repealed on 2026-07-01 — leaving the ordinance with no live statutory basis in its Ingress.",
+    "confidence": "certo",
+    "extra": {
+      "status": "ALL_BASES_REPEALED",
+      "has_siehe_heute": false
+    },
+    "id": "CH00666",
+    "domain": "Finance & Taxation",
+    "source_url_http": 200,
+    "target_url_http": 200,
+    "verified_official": true,
+    "verification_method": "Fedlex Akoma Ntoso <preamble> XML + SPARQL JOLux repeal verification"
   }
 ]

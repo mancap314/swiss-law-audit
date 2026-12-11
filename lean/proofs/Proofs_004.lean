@@ -63,3 +63,7 @@ theorem proof_CH00659 : verifyFinding (.modalContradiction ⟨"CH00659", "OBLIGA
 theorem proof_CH00660 : verifyFinding (.modalContradiction ⟨"CH00660", "PERMISSION", "OBLIGATION"⟩) = true := by decide
 theorem proof_CH00661 : verifyFinding (.modalContradiction ⟨"CH00661", "PERMISSION", "OBLIGATION"⟩) = true := by decide
 theorem proof_CH00662 : verifyFinding (.modalContradiction ⟨"CH00662", "PERMISSION", "OBLIGATION"⟩) = true := by decide
+theorem proof_CH00663 : verifyFinding (.brokenRef ⟨"CH00663", "CH:613.11", "Ingress", "613.1", none, (.repealed ⟨2008, 1, 1⟩), ⟨2026, 12, 12⟩, false⟩) = true := by decide
+theorem proof_CH00664 : verifyFinding (.brokenRef ⟨"CH00664", "CH:641.912.11", "Ingress", "641.91", none, (.repealed ⟨2026, 7, 1⟩), ⟨2026, 12, 12⟩, false⟩) = true := by decide
+theorem proof_CH00665 : verifyFinding (.brokenRef ⟨"CH00665", "CH:641.912.21", "Ingress", "641.91", none, (.repealed ⟨2026, 7, 1⟩), ⟨2026, 12, 12⟩, false⟩) = true := by decide
+theorem proof_CH00666 : verifyFinding (.brokenRef ⟨"CH00666", "CH:672.45", "Ingress", "672.4", none, (.repealed ⟨2026, 7, 1⟩), ⟨2026, 12, 12⟩, false⟩) = true := by decide
