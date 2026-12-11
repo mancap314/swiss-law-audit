@@ -5,6 +5,10 @@ on:
     - cron: '0 7 * * 1'  # Every Monday at 07:00 UTC
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   quote-drift:
     runs-on: ubuntu-latest
@@ -26,3 +30,26 @@ jobs:
           name: quote-drift-report
           path: data/quote_drift_report.json
           retention-days: 90
+
+      - name: Open GitHub Issue if substantive findings drifted (possible Fedlex fix!)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node -e "
+            const fs = require('fs');
+            const { execFileSync } = require('child_process');
+            const r = JSON.parse(fs.readFileSync('data/quote_drift_report.json', 'utf8'));
+            if (!r.substantive_drifted || r.substantive_drifted.length === 0) {
+              console.log('No substantive quote drift detected.');
+              process.exit(0);
+            }
+            const title = 'Fedlex quote drift detected (possible official fix!)';
+            const existing = execFileSync('gh', ['issue', 'list', '--state', 'open', '--search', title, '--json', 'title'], { encoding: 'utf8' });
+            if (JSON.parse(existing).some(i => i.title === title)) {
+              console.log('Open alert issue already exists; skipping duplicate.');
+              process.exit(0);
+            }
+            const rows = r.substantive_drifted.map(d => '- **' + d.id + '** (SR ' + d.sr + ', ' + d.art + ', `' + d.error_type + '`, langs: ' + d.failedLangs.join(',') + '): ' + d.url).join('\n');
+            const body = 'The weekly live Fedlex quote-drift check detected changes in the following substantive federal findings (checked ' + r.checked_at + '):\n\n' + rows + '\n\nPlease verify whether Fedlex or Parliament has published an official correction (*Berichtigung*).';
+            execFileSync('gh', ['issue', 'create', '--title', title, '--body', body], { stdio: 'inherit' });
+          "
