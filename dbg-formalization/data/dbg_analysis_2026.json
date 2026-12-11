@@ -1,0 +1,177 @@
+{
+  "law": "SR 642.11 (DBG, Art. 16-36) + SR 642.119.2 (VKalP 2026)",
+  "discontinuities": [
+    {
+      "tariff": "Art. 36 Abs. 1 (Single)",
+      "thresholdChf": 43500,
+      "projectedRp": 22924,
+      "statutoryRp": 22920,
+      "diffRp": -4
+    },
+    {
+      "tariff": "Art. 36 Abs. 1 (Single)",
+      "thresholdChf": 76200,
+      "projectedRp": 115254,
+      "statutoryRp": 115250,
+      "diffRp": -4
+    },
+    {
+      "tariff": "Art. 36 Abs. 1 (Single)",
+      "thresholdChf": 82100,
+      "projectedRp": 150296,
+      "statutoryRp": 150295,
+      "diffRp": -1
+    }
+  ],
+  "cliffs": [
+    {
+      "tariff": "Single",
+      "incomeChf": 18500,
+      "deltaTaxChf": 25.41,
+      "marginalRatePct": 25.41
+    },
+    {
+      "tariff": "Married",
+      "incomeChf": 32200,
+      "deltaTaxChf": 25,
+      "marginalRatePct": 25
+    }
+  ],
+  "monotonicity": {
+    "single": true,
+    "married": true
+  },
+  "constitutionalCap11_5Pct": {
+    "singleViolations": 0,
+    "marriedViolations": 0,
+    "maxSingleAvgPct": 11.5,
+    "maxMarriedAvgPct": 11.5
+  },
+  "peakMarriagePenalty50_50": {
+    "totalChf": 374000,
+    "penaltyChf": 9922.5
+  },
+  "peakMarriageBonus100_0": {
+    "totalChf": 795000,
+    "bonusChf": 2820.75
+  },
+  "marriageTable": [
+    {
+      "totalIncomeChf": 60000,
+      "equalSplit50_50": {
+        "unmarriedChf": 200.2,
+        "marriedChf": 97,
+        "penaltyChf": -103.2
+      },
+      "singleEarner100_0": {
+        "unmarriedChf": 617.94,
+        "marriedChf": 239,
+        "penaltyChf": -378.94
+      }
+    },
+    {
+      "totalIncomeChf": 100000,
+      "equalSplit50_50": {
+        "unmarriedChf": 706.56,
+        "marriedChf": 941,
+        "penaltyChf": 234.44
+      },
+      "singleEarner100_0": {
+        "unmarriedChf": 2565.55,
+        "marriedChf": 1505,
+        "penaltyChf": -1060.55
+      }
+    },
+    {
+      "totalIncomeChf": 150000,
+      "equalSplit50_50": {
+        "unmarriedChf": 2126.88,
+        "marriedChf": 3581,
+        "penaltyChf": 1454.12
+      },
+      "singleEarner100_0": {
+        "unmarriedChf": 6877.55,
+        "marriedChf": 4749,
+        "penaltyChf": -2128.55
+      }
+    },
+    {
+      "totalIncomeChf": 200000,
+      "equalSplit50_50": {
+        "unmarriedChf": 5131.1,
+        "marriedChf": 9202,
+        "penaltyChf": 4070.9
+      },
+      "singleEarner100_0": {
+        "unmarriedChf": 12665.75,
+        "marriedChf": 11035,
+        "penaltyChf": -1630.75
+      }
+    },
+    {
+      "totalIncomeChf": 250000,
+      "equalSplit50_50": {
+        "unmarriedChf": 9060.3,
+        "marriedChf": 15702,
+        "penaltyChf": 6641.7
+      },
+      "singleEarner100_0": {
+        "unmarriedChf": 19265.75,
+        "marriedChf": 17535,
+        "penaltyChf": -1730.75
+      }
+    },
+    {
+      "totalIncomeChf": 300000,
+      "equalSplit50_50": {
+        "unmarriedChf": 13755.1,
+        "marriedChf": 22202,
+        "penaltyChf": 8446.9
+      },
+      "singleEarner100_0": {
+        "unmarriedChf": 25865.75,
+        "marriedChf": 24035,
+        "penaltyChf": -1830.75
+      }
+    },
+    {
+      "totalIncomeChf": 400000,
+      "equalSplit50_50": {
+        "unmarriedChf": 25331.5,
+        "marriedChf": 35202,
+        "penaltyChf": 9870.5
+      },
+      "singleEarner100_0": {
+        "unmarriedChf": 39065.75,
+        "marriedChf": 37035,
+        "penaltyChf": -2030.75
+      }
+    },
+    {
+      "totalIncomeChf": 500000,
+      "equalSplit50_50": {
+        "unmarriedChf": 38531.5,
+        "marriedChf": 48202,
+        "penaltyChf": 9670.5
+      },
+      "singleEarner100_0": {
+        "unmarriedChf": 52265.75,
+        "marriedChf": 50035,
+        "penaltyChf": -2230.75
+      }
+    },
+    {
+      "totalIncomeChf": 1000000,
+      "equalSplit50_50": {
+        "unmarriedChf": 104531.5,
+        "marriedChf": 112631,
+        "penaltyChf": 8099.5
+      },
+      "singleEarner100_0": {
+        "unmarriedChf": 114793,
+        "marriedChf": 114252.5,
+        "penaltyChf": -540.5
+      }
+    }
+  ]
+}

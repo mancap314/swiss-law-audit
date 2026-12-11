@@ -2,7 +2,7 @@ name: Verify Lean 4 Proofs
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
   pull_request:
   workflow_dispatch:
 
@@ -37,3 +37,10 @@ jobs:
           done
           echo "Successfully verified $total theorems in pure Lean 4 kernel."
           test "$total" -eq 662
+
+      - name: Verify DBG (SR 642.11) formalization theorems
+        if: hashFiles('dbg-formalization/lean/DbgFormal.lean') != ''
+        run: |
+          echo "Verifying dbg-formalization/lean/DbgFormal.lean ..."
+          lean dbg-formalization/lean/DbgFormal.lean
+          echo "All DBG Art. 16-36 theorems verified in pure Lean 4 kernel."
