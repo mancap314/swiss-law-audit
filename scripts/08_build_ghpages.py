@@ -226,6 +226,7 @@ INDEX_HTML = """<!DOCTYPE html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Swiss Law Audit — Formal Verification (Lean 4) of Federal &amp; 26-Canton Legislation</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <style>__SHARED_CSS__</style>
 </head>
 <body>
@@ -1023,6 +1024,7 @@ REPORT_HTML = f"""<!DOCTYPE html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Methodology, Precision Audit &amp; Sources — Swiss Law Audit</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <style>{SHARED_CSS}</style>
 </head>
 <body>
