@@ -54,13 +54,13 @@ Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*e
 
 ```text
 ├── docs/
-│   ├── index.html                   # Standalone interactive dashboard (all 637 verified errors, zero CDN)
+│   ├── index.html                   # Standalone interactive dashboard (all 666 verified errors, zero CDN)
 │   └── report.html                  # Technical report: pipeline, precision audit, Wilson CI, 28 sources
 ├── data/
-│   ├── findings_verified.json       # All 637 verified findings with quotes, metadata & official links
-│   ├── swiss_law_findings.csv       # Flat CSV export of all 637 verified findings
+│   ├── findings_verified.json       # All 666 verified findings with quotes, metadata & official links
+│   ├── swiss_law_findings.csv       # Flat CSV export of all 666 verified findings
 │   ├── stats_verified.json          # Corpus, duration, cluster, domain, chain & 26-canton statistics
-│   ├── precision_audit.json         # Stratified 131-item independent precision audit (87.8%)
+│   ├── precision_audit.json         # Stratified 160-item independent precision audit (90.0%)
 │   ├── wilson_estimate.json         # Ground-truth 400-clause 95% Wilson CI statistical extrapolation
 │   └── lean_verification.json       # Lean 4.36.0 compiler verification report
 ├── lean/
@@ -69,7 +69,7 @@ Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*e
 │       ├── Proofs_001.lean          # Theorems CH00001–CH00200 (by decide)
 │       ├── Proofs_002.lean          # Theorems CH00201–CH00400 (by decide)
 │       ├── Proofs_003.lean          # Theorems CH00401–CH00600 (by decide)
-│       └── Proofs_004.lean          # Theorems CH00601–CH00637 (by decide)
+│       └── Proofs_004.lean          # Theorems CH00601–CH00666 (by decide)
 └── scripts/
     ├── 01_harvest_fedlex.py         # Fedlex SPARQL keyset catalog + Akoma Ntoso XML downloader
     ├── 02_parse_fedlex.py           # Akoma Ntoso XML parser (articles, paragraphs, footnotes, <ref>)
@@ -87,7 +87,7 @@ Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*e
 
 ## Reproducing the Lean 4 Formal Proofs
 
-You can re-verify all **637 / 637** formal theorems locally in ~6 seconds with [Lean 4](https://lean-lang.org/):
+You can re-verify all **666 / 666** formal theorems locally in ~6 seconds with [Lean 4](https://lean-lang.org/):
 
 ```bash
 mkdir -p lean/build
