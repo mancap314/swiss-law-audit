@@ -48,7 +48,7 @@
     },
     {
       "error_type": "repeated_word",
-      "published_total": 86,
+      "published_total": 85,
       "audited": 25,
       "confirmed": 23,
       "precision_pct": 92

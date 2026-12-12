@@ -25,7 +25,6 @@ theorem proof_CH00621 : verifyFinding (.repeatedWord ⟨"CH00621", "von", "von"�
 theorem proof_CH00622 : verifyFinding (.repeatedWord ⟨"CH00622", "von", "von"⟩) = true := by decide
 theorem proof_CH00623 : verifyFinding (.repeatedWord ⟨"CH00623", "in", "in"⟩) = true := by decide
 theorem proof_CH00624 : verifyFinding (.repeatedWord ⟨"CH00624", "an", "an"⟩) = true := by decide
-theorem proof_CH00625 : verifyFinding (.repeatedWord ⟨"CH00625", "via", "via"⟩) = true := by decide
 theorem proof_CH00626 : verifyFinding (.repeatedWord ⟨"CH00626", "dalla", "dalla"⟩) = true := by decide
 theorem proof_CH00627 : verifyFinding (.repeatedWord ⟨"CH00627", "franken", "franken"⟩) = true := by decide
 theorem proof_CH00628 : verifyFinding (.repeatedWord ⟨"CH00628", "franken", "franken"⟩) = true := by decide

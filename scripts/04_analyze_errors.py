@@ -108,7 +108,7 @@ REPEATED_WORD_WHITELIST = {
     "nous", "vous", "en", "lui", "elle", "elles", "ils", "ce", "ci", "là", "faire",
     # Italian valid constructions
     "chi", "cui", "si", "ci", "vi", "ne", "li", "lo",
-    "mano", "volta", "giorno", "anno", "caso", "poco", "piano", "passo", "punto", "tanto",
+    "mano", "volta", "giorno", "anno", "caso", "poco", "piano", "passo", "punto", "tanto", "via",
     # Common legal/unit/roman abbreviations & noise
     "art", "abs", "al", "cpv", "lit", "let", "bst", "ziff", "ch", "nr", "no", "sr", "rs",
     "chf", "fr", "eur", "usd", "km", "cm", "mm", "kg", "mg", "ml", "ha", "kw", "mw", "hz", "db", "ph", "co",

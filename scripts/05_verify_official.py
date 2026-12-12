@@ -73,7 +73,7 @@ TRUE_NON_TYPO_WORDS = {
     "so", "da", "ja", "nein", "oui", "max", "min", "log", "sin", "cos", "tan",
     "typ", "kat", "pos", "tab", "anh", "fig", "abb", "kap", "tit",
     # Italian valid emphasis/idioms
-    "mano", "volta", "giorno", "anno", "caso", "poco", "piano", "passo", "punto", "tanto",
+    "mano", "volta", "giorno", "anno", "caso", "poco", "piano", "passo", "punto", "tanto", "via",
     # German valid idiomatic pairs ("Schritt Schritt" no, "für für" is typo; "Jahr für Jahr" has middle word)
     "mal", "teils", "halb", "paar", "stück",
     # French/Italian/German acronym noise
