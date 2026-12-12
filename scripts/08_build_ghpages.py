@@ -53,7 +53,7 @@ full_rows = [
         "l": f["lang"], "c": f["confidence"], "sr": f["source_sr"], "st": f["source_title"][:120],
         "sa": f["source_art"], "su": f["source_url"], "tsr": f["target_sr"], "ta": f["target_art"],
         "tu": f["target_url"], "rd": f["repeal_date"], "bd": f["broken_days"],
-        "ok": 1 if f["verified_official"] else 0, "fn": 1 if f.get("fedlex_footnote_noted") else 0, "ex": f["explanation"], "q": f["quote"],
+        "ok": 1 if f["verified_official"] else 0, "fn": 1 if f.get("fedlex_footnote_noted") else 0, "as": f.get("as_cite", ""), "oc": f.get("oc_url", ""), "ex": f["explanation"], "q": f["quote"],
     }
     for f in findings
 ]
@@ -896,6 +896,7 @@ function renderRows(){
             ${r.su ? `<a href="${esc(r.su)}" target="_blank" rel="noopener">Official source &nearr;</a>` : ''}
             ${r.tu ? `<a href="${esc(r.tu)}" target="_blank" rel="noopener">Target provision &nearr;</a>` : ''}
             ${r.rd ? `<span class="muted">Repeal date: <strong class="mono">${r.rd}</strong></span>` : ''}
+            ${r.as ? (r.oc ? `<a href="${esc(r.oc)}" target="_blank" rel="noopener" class="badge" title="Official Compilation (AS/RO/RU) provenance">${esc(r.as)} &nearr;</a>` : `<span class="badge" title="Official Compilation (AS/RO/RU) provenance">${esc(r.as)}</span>`) : ''}
             <span class="muted">HTTP check: <strong>${r.ok ? '200 OK' : 'LexFind verified'}</strong></span>
             <span class="muted">Lean 4: <strong class="mono">theorem thm_${r.id} : by decide</strong></span>
           </div>
