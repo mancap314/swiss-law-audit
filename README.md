@@ -1,6 +1,13 @@
 # Swiss Law Audit (`swiss-law-audit`)
 
-**Formal verification (Lean 4) and broken-link audit of Swiss Federal Law (Fedlex) and all 26 Swiss Cantons — at full feature parity with Italy's DVNS Law.**
+[![Verify Lean 4 Proofs](https://github.com/mancap314/swiss-law-audit/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/mancap314/swiss-law-audit/actions/workflows/lean-verify.yml)
+[![Weekly Fedlex Quote-Drift](https://github.com/mancap314/swiss-law-audit/actions/workflows/quote-drift.yml/badge.svg)](https://github.com/mancap314/swiss-law-audit/actions/workflows/quote-drift.yml)
+[![Dashboard](https://img.shields.io/badge/Dashboard-666%20Verified%20Errors-dc2626)](https://mancap314.github.io/swiss-law-audit/)
+[![Audited Precision](https://img.shields.io/badge/Precision-90.0%25%20(144%2F160)-059669)](https://mancap314.github.io/swiss-law-audit/report.html#precision)
+[![Coverage](https://img.shields.io/badge/Coverage-Fedlex%20%2B%2026%2F26%20Cantons-2563eb)](https://mancap314.github.io/swiss-law-audit/#canton-map)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6b7280.svg)](LICENSE)
+
+**Formal consistency check (Lean 4) of Swiss Federal Law (Fedlex) and all 26 Swiss Cantons across 846,244 legislative articles.**
 
 Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*errori logici nel diritto italiano*), this project applies deterministic static analysis (act, article, and paragraph `Abs./al./cpv.` levels), cantonal→cantonal live repeal checks, multilingual consistency verification (DE / FR / IT), live official-source URL checking, **Lean 4.36.0** pure-kernel theorem proving, scored independent precision validation, and a 400-clause 95% Wilson CI statistical extrapolation across the entire Swiss legislative corpus.
 
