@@ -240,6 +240,7 @@ INDEX_HTML = """<!DOCTYPE html>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <a class="btn" href="report.html">Methodology &amp; Report &rarr;</a>
+        <a class="btn" href="https://mancap314.github.io/swiss-law-audit.html" target="_blank" rel="noopener">Blog Post</a>
         <a class="btn" href="https://github.com/mancap314/swiss-law-audit" target="_blank" rel="noopener">GitHub Repo</a>
         <button id="theme-btn" class="btn">Dark Mode</button>
       </div>
@@ -560,7 +561,7 @@ INDEX_HTML = """<!DOCTYPE html>
 
   <footer>
     <span>Swiss Law Audit · Snapshot Dec 9, 2026 · Public-domain official Swiss legislation (Art. 5 URG, SR 231.1).</span>
-    <span><a href="report.html">Methodology, Precision Audit &amp; 28 Sources</a> · <a href="https://github.com/mancap314/swiss-law-audit" target="_blank" rel="noopener">Source &amp; Lean 4 Proofs</a></span>
+    <span><a href="report.html">Methodology, Precision Audit &amp; 28 Sources</a> · <a href="https://mancap314.github.io/swiss-law-audit.html" target="_blank" rel="noopener">Blog Post</a> · <a href="https://github.com/mancap314/swiss-law-audit" target="_blank" rel="noopener">Source &amp; Lean 4 Proofs</a></span>
   </footer>
 </div>
 
