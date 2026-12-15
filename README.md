@@ -3,7 +3,7 @@
 [![Verify Lean 4 Proofs](https://github.com/mancap314/swiss-law-audit/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/mancap314/swiss-law-audit/actions/workflows/lean-verify.yml)
 [![Weekly Fedlex Quote-Drift](https://github.com/mancap314/swiss-law-audit/actions/workflows/quote-drift.yml/badge.svg)](https://github.com/mancap314/swiss-law-audit/actions/workflows/quote-drift.yml)
 [![Dashboard](https://img.shields.io/badge/Dashboard-572%20Verified%20Errors-dc2626)](https://mancap314.github.io/swiss-law-audit/)
-[![Audited Precision](https://img.shields.io/badge/Precision-91.7%25%20(172%2F188)-059669)](https://mancap314.github.io/swiss-law-audit/report.html#precision)
+[![Audited Precision](https://img.shields.io/badge/Precision-91.7%25%20(176%2F192)-059669)](https://mancap314.github.io/swiss-law-audit/report.html#precision)
 [![Coverage](https://img.shields.io/badge/Coverage-Fedlex%20%2B%2026%2F26%20Cantons-2563eb)](https://mancap314.github.io/swiss-law-audit/#canton-map)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6b7280.svg)](LICENSE)
 
@@ -25,10 +25,10 @@ Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*e
 | **Federal Akoma Ntoso XML files parsed (DE/FR/IT + future)** | **16,566** (**385,226** articles across DE/FR/IT) |
 | **Cantonal active acts analyzed (all 26/26 cantons)** | **15,995** (**461,018** articles; all 26 cantons represented in findings) |
 | **Total legislative articles analyzed** | **846,244** |
-| **Verified errors published** | **572** (**259** federal · **309** cantonal; **409** certain · **159** probable) |
+| **Verified errors published** | **572** (**261** federal · **311** cantonal; **413** certain · **159** probable) |
 | **Lean 4 formal theorems** | **572 / 572** (`by decide` in `lean/SwissLawAudit.lean` & `Proofs_001..004.lean`, CI-verified) |
 | **Live official URL check (HTTP 2xx/3xx)** | **512 / 572** (remaining 60 are BE/GR official portals verified via LexFind; 88/95 federal broken refs unflagged in Fedlex footnotes) |
-| **Independent precision audit** | **91.7%** (**172 / 188** confirmed across all 10 active classes; 92–100% on XML/JSON rules) |
+| **Independent precision audit** | **91.7%** (**176 / 192** confirmed across all 10 active classes; 92–100% on XML/JSON rules) |
 | **400-clause 95% Wilson CI extrapolation** | **55 – 2,155** broken-ref articles (Federal 0–429 · Cantonal 55–1,726 over 84,874 ref articles) |
 | **Median age of broken references** | **10.9 years** overall (**7.9 yrs** federal · **11.9 yrs** cantonal · max **50.9 yrs**) |
 | **Federal transitive citation-chain depth** | Median **826** acts / law (p90 **828**, p99 **834**; **59.8%** reach >10 acts; **6** obsolete deadlines) |
