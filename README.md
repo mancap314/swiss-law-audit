@@ -62,7 +62,13 @@ Beyond the 572 corpus-wide structural/multilingual consistency proofs, this repo
 
 ### Doctrinal & Constitutional Legal Reasoning (Route C)
 
-- **Swiss Constitutional & Deontic Reasoning (`Art. 36 & 49 BV`, `Art. 14 PublG`)** — [`bv-reasoning/lean/SwissLegalReasoning.lean`](bv-reasoning/lean/SwissLegalReasoning.lean): formalizes deontic modalities (`Obligation`, `Permission`, `Prohibition`), Swiss norm hierarchy & federal supremacy (*Bundesrecht bricht kantonales Recht*), cycle-free defeasible conflict resolution (`lex superior > lex specialis > lex posterior`), the 4-prong `Art. 36 BV` fundamental-rights restriction test (inviolability of *Kerngehalt*), and `Art. 14 PublG` equal-authenticity multilingual undecidability.
+- **Swiss Constitutional & Deontic Reasoning (`Art. 36 & 49 BV`, `Art. 14 PublG`)** — [`bv-reasoning/lean/SwissLegalReasoning.lean`](bv-reasoning/lean/SwissLegalReasoning.lean): formalizes deontic modalities (`Obligation`, `Permission`, `Prohibition`), Swiss norm hierarchy & federal supremacy (*Bundesrecht bricht kantonales Recht*) with concrete federal-vs-cantonal/municipal conflict proofs (`SR 311.0` Art. 106 & `SR 748.941` Art. 32), cycle-free defeasible conflict resolution (`lex superior > lex specialis > lex posterior`), the 4-prong `Art. 36 BV` fundamental-rights restriction test (inviolability of *Kerngehalt*), and `Art. 14 PublG` equal-authenticity multilingual undecidability.
+
+### Formal Verification Guarantees (Soundness, L0 Provenance & Versioning)
+
+- **Checker Soundness & Completeness** ([`lean/SwissLawAudit.lean`](lean/SwissLawAudit.lean)): proves `verifyFinding_iff : verifyFinding f = true ↔ IsValidDefect f` (`verifyFinding_sound`, `verifyFinding_complete`, `active_target_never_broken`), bridging the executable Boolean checker to a `Prop`-level mathematical defect specification.
+- **L0 SHA-256 Fedlex Provenance & In-Kernel Quote Verification** ([`lean/FedlexProvenance.lean`](lean/FedlexProvenance.lean)): pins live Fedlex Akoma Ntoso XML URLs, consolidation dates, byte counts, and 64-character SHA-256 digests directly in Lean 4, with `by decide` substring theorems verifying cited quotes verbatim inside the pinned excerpts.
+- **Amendment Versioning** ([`zgb-formalization/lean/ZgbInheritance.lean`](zgb-formalization/lean/ZgbInheritance.lean)): models pre-2023 vs. post-2023 ZGB (*Erbrechtsrevision*, AS 2021 312) and proves `reform_2023_never_reduces_disposable_quota` across all family configurations (`3/8 → 4/8` for spouse + children; `2/8 → 4/8` for unmarried parents).
 
 ---
 
@@ -71,14 +77,15 @@ Beyond the 572 corpus-wide structural/multilingual consistency proofs, this repo
 ```text
 ├── docs/
 │   ├── index.html                   # Standalone interactive dashboard (all 572 verified errors, zero CDN)
-│   └── report.html                  # Technical report: pipeline, precision audit, Wilson CI, 28 sources
+│   ├── report.html                  # Technical report: pipeline, precision audit, Wilson CI, 28 sources
+│   └── og-card.png                  # OpenGraph / social preview card
 ├── data/
 │   ├── findings_verified.json       # All 572 verified findings with quotes, metadata & official links
 │   ├── swiss_law_findings.csv       # Flat CSV export of all 572 verified findings
 │   ├── stats_verified.json          # Corpus, duration, cluster, domain, chain & 26-canton statistics
-│   ├── precision_audit.json         # Stratified 188-item independent precision audit (91.7%)
+│   ├── precision_audit.json         # Stratified 192-item independent precision audit (91.7%)
 │   ├── wilson_estimate.json         # Ground-truth 400-clause 95% Wilson CI statistical extrapolation
-│   └── lean_verification.json       # Lean 4.36.0 compiler verification report
+│   └── lean_verification.json       # Lean 4 compiler verification report
 ├── dbg-formalization/
 │   ├── lean/DbgFormal.lean          # Executable 2026 DBG (SR 642.11) tax engine & Lean 4 proofs
 │   ├── data/estv_differential_2026.json  # 20-case differential test vs. live ESTV calculator
@@ -86,8 +93,15 @@ Beyond the 572 corpus-wide structural/multilingual consistency proofs, this repo
 ├── elg-formalization/
 │   ├── lean/ElgFormal.lean          # Executable 2026 ELG (SR 831.30) benefits engine & cliff proofs
 │   └── scripts/                     # Property verification scripts
+├── zgb-formalization/
+│   └── lean/ZgbInheritance.lean     # Executable ZGB (SR 210) inheritance & pre/post-2023 amendment proofs
+├── stgb-formalization/
+│   └── lean/StgbSentencing.lean     # Executable StGB (SR 311.0) sentencing, concurrence & limitation proofs
+├── bv-reasoning/
+│   └── lean/SwissLegalReasoning.lean # Route C constitutional hierarchy, Art. 36/49 BV & Art. 14 PublG proofs
 ├── lean/
-│   ├── SwissLawAudit.lean           # Formal Lean 4 specification of legislative integrity rules
+│   ├── SwissLawAudit.lean           # Formal Lean 4 specification + soundness/completeness proofs
+│   ├── FedlexProvenance.lean        # L0 SHA-256 hash-pinned Fedlex XMLs + in-kernel quote theorems
 │   └── proofs/
 │       ├── Proofs_001.lean          # Theorems CH00001–CH00200 (by decide)
 │       ├── Proofs_002.lean          # Theorems CH00201–CH00400 (by decide)
