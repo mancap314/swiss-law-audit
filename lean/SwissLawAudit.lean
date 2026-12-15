@@ -189,22 +189,10 @@ theorem isValidDate_iff (d : Date) : isValidDate d = true ↔ ValidDateProp d :=
 theorem dateLt_iff (a b : Date) : dateLt a b = true ↔ DateLtProp a b := by
   simp only [dateLt, DateLtProp]
   by_cases hy : a.year = b.year
-  · simp only [hy, bne_self_eq_false, Bool.false_eq_true, ↓reduceIte]
-    by_cases hm : a.month = b.month
-    · simp only [hm, bne_self_eq_false, Bool.false_eq_true, ↓reduceIte, decide_eq_true_eq]
-      constructor
-      · intro h; right; right; exact ⟨hy, hm, h⟩
-      · rintro (h | ⟨_, h⟩ | ⟨_, _, h⟩) <;> omega
-    · have hm' : (a.month != b.month) = true := by simp [hm]
-      simp only [hm', ↓reduceIte, decide_eq_true_eq]
-      constructor
-      · intro h; right; left; exact ⟨hy, h⟩
-      · rintro (h | ⟨_, h⟩ | ⟨_, h, _⟩) <;> first | exact h | omega | exact absurd h hm
-  · have hy' : (a.year != b.year) = true := by simp [hy]
-    simp only [hy', ↓reduceIte, decide_eq_true_eq]
-    constructor
-    · intro h; left; exact h
-    · rintro (h | ⟨h, _⟩ | ⟨h, _, _⟩) <;> first | exact h | exact absurd h hy
+  · by_cases hm : a.month = b.month
+    · simp [hy, hm]
+    · simp [hy, hm]
+  · simp [hy]
 
 theorem dateLe_iff (a b : Date) : dateLe a b = true ↔ DateLeProp a b := by
   simp [dateLe, DateLeProp, dateLt_iff, Bool.or_eq_true, beq_iff_eq]
@@ -225,7 +213,8 @@ theorem verifyFinding_iff (f : FindingProof) :
       simp [verifyFinding, isBrokenReference, IsValidDefect, h, Bool.and_eq_true, isValidDate_iff, dateLt_iff, and_assoc]
     | nonexistent => simp [verifyFinding, isBrokenReference, IsValidDefect, h]
   | impossibleDate c =>
-    simp only [verifyFinding, isImpossibleDate, IsValidDefect, Bool.not_eq_true', Bool.eq_false_iff, isValidDate_iff]
+    simp only [verifyFinding, isImpossibleDate, IsValidDefect, Bool.not_eq_true', Bool.eq_false_iff]
+    exact not_congr (isValidDate_iff c.date)
   | expiredDeadline c =>
     simp [verifyFinding, isExpiredAtPublication, IsValidDefect, Bool.and_eq_true, isValidDate_iff, dateLt_iff, and_assoc]
   | multilingualDivergence c =>
