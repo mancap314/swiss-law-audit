@@ -506,23 +506,6 @@ INDEX_HTML = """<!DOCTYPE html>
           <div class="kpi-sub">+ 6 obsolete-deadline arts</div>
         </div>
       </div>
-      <h3 style="margin-top:8px;">Switzerland vs. Italy (DVNS Law)</h3>
-      <div style="overflow-x:auto;margin-top:6px;">
-        <table>
-          <thead><tr><th>Dimension</th><th>DVNS Law (Italy)</th><th>This Study (CH)</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Active Acts</strong></td><td>~122,000</td><td>22,616 (6,621 CH + 15,995 cant.)</td></tr>
-            <tr><td><strong>Verified Errors</strong></td><td>1,658 (1,054 certain)</td><td>568 (409 certain)</td></tr>
-            <tr><td><strong>Median Age (National)</strong></td><td>12.8 years</td><td>7.9 years (Federal CH)</td></tr>
-            <tr><td><strong>Median Age (Sub-national)</strong></td><td>Regional</td><td>11.9 years (Cantonal)</td></tr>
-            <tr><td><strong>Audited Precision</strong></td><td>Published per class</td><td>91.5% (172/188 audited)</td></tr>
-            <tr><td><strong>Estimated Broken Refs</strong></td><td>~19,000–25,000 (95% CI)</td><td>55–2,155 (95% Wilson CI)</td></tr>
-            <tr><td><strong>Multilingual Checks</strong></td><td>N/A</td><td>59 ref/struct + 37 numeric/deadline + 10 modal/logic</td></tr>
-            <tr><td><strong>Formal Prover</strong></td><td>Lean (1,658/1,658)</td><td>Lean 4.36.0 (568/568)</td></tr>
-            <tr><td><strong>Copyright</strong></td><td>Mixed regional terms</td><td>Public domain (Art. 5 URG)</td></tr>
-          </tbody>
-        </table>
-      </div>
     </div>
   </section>
 
@@ -536,7 +519,7 @@ INDEX_HTML = """<!DOCTYPE html>
     </div>
     <div id="domain-bars" class="two-col" style="margin-top:8px;"></div>
     <p class="kpi-sub" style="margin-top:10px;">
-      <em>Methodological note:</em> Unlike Italy's DVNS Law — which overlays ISTAT/FPPA macro administrative-burden estimates onto statutory volume — Switzerland does not publish an official per-SR-domain CHF cost of regulatory compliance. We therefore report exact verified defect counts by official SR subject domain without extrapolating synthetic monetary figures.
+      <em>Methodological note:</em> Switzerland does not publish an official per-SR-domain CHF cost of regulatory compliance. We therefore report exact verified defect counts by official SR subject domain without extrapolating synthetic monetary figures.
     </p>
   </section>
 
