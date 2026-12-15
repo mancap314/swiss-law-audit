@@ -233,4 +233,32 @@ theorem sr_742_161_art47_requires_teleological_resolution :
       ⟨.federalOrdinance, 1, 20150101, .obligation⟩ = .unresolvable := by
   decide
 
+-- =========================================================================
+-- 5. Concrete Federal-vs-Cantonal Conflict Instantiations (Art. 49 Abs. 1 BV)
+-- =========================================================================
+
+/-- Concrete Federal-vs-Cantonal Conflict 1 (Art. 49 BV + SR 311.0 Art. 106 StGB):
+    Federal Criminal Code Art. 106 Abs. 1 (federal act, 1937) prohibits contravention
+    fines exceeding CHF 10,000 unless expressly provided by federal law. Even if a
+    cantonal ordinance enacted later (2026) with higher local specificity purports to
+    permit a higher fine, Art. 49 Abs. 1 BV formally resolves the conflict in favor
+    of the federal prohibition. -/
+theorem concrete_art49_stgb_overrides_cantonal_ordinance :
+    let federalStgbArt106 : Norm := ⟨.federalAct, 1, 19371221, .prohibition⟩
+    let cantonalExcessFine : Norm := ⟨.cantonalOrdinance, 99, 20260101, .permission⟩
+    resolveNorms federalStgbArt106 cantonalExcessFine = .defeatedBy1 .prohibition := by
+  decide
+
+/-- Concrete Federal-vs-Municipal Conflict 2 (Art. 49 BV + SR 748.941 Art. 32 VLK):
+    Federal Aviation Ordinance SR 748.941 Art. 32 (federal ordinance, 2024) grants
+    BAZL authorization power for special-category model aircraft. Even if a municipal
+    ordinance enacted later (2026) with higher local specificity imposes a blanket
+    prohibition, Art. 49 Abs. 1 BV formally resolves the conflict in favor of the
+    federal norm. -/
+theorem concrete_art49_vlk_overrides_municipal_ban :
+    let federalVlkArt32 : Norm := ⟨.federalOrdinance, 1, 20240801, .permission⟩
+    let municipalBan    : Norm := ⟨.municipalOrdinance, 50, 20260101, .prohibition⟩
+    resolveNorms federalVlkArt32 municipalBan = .defeatedBy1 .permission := by
+  decide
+
 end SwissLegalReasoning

@@ -200,4 +200,65 @@ theorem per_stirpes_conservation (s k : Nat) :
     k * (s / k) + s % k = s :=
   Nat.div_add_mod s k
 
+-- =========================================================================
+-- 5. Amendment Versioning: Pre-2023 vs. Post-2023 Erbrechtsrevision (AS 2021 312)
+-- =========================================================================
+
+/-- Statutory version of ZGB Art. 470–472 (before vs. after the 1 Jan 2023 reform). -/
+inductive ZgbVersion where
+  | pre2023  : ZgbVersion  -- Before 2023-01-01: descendants 3/4, parents 1/2, no Art. 472
+  | post2023 : ZgbVersion  -- From 2023-01-01 (active 2026): descendants 1/2, parents 0, Art. 472
+  deriving DecidableEq, Repr
+
+/-- Forced heirship (Pflichtteile) parameterized by statutory version (in exact eighths). -/
+def forcedSharesAt (v : ZgbVersion) (f : Family) : ForcedShares :=
+  match v with
+  | .post2023 => forcedShares f
+  | .pre2023 =>
+    let st := statutoryShares f
+    -- Pre-2023 Art. 471 ZGB:
+    --   descendants = 3/4 of statutory share (4/8 -> 3/8; 8/8 -> 6/8)
+    --   parents     = 1/2 of statutory share (2/8 -> 1/8; 8/8 -> 4/8)
+    --   spouse      = 1/2 of statutory share (4/8 -> 2/8; 6/8 -> 3/8; 8/8 -> 4/8)
+    { spouse := st.spouse / 2,
+      descendants := (st.descendants * 3) / 4,
+      parents := st.parents / 2 }
+
+def disposableQuotaAt (v : ZgbVersion) (f : Family) : Nat :=
+  estateTotal - totalForced (forcedSharesAt v f)
+
+/-- Theorem 9 (Amendment Monotonicity — 2023 Erbrechtsrevision):
+    For EVERY family configuration, the 1 January 2023 ZGB reform strictly preserved
+    or increased the testator's freely disposable quota (never reduced it). -/
+theorem reform_2023_never_reduces_disposable_quota (f : Family) :
+    disposableQuotaAt .pre2023 f ≤ disposableQuotaAt .post2023 f := by
+  cases f with
+  | mk sp de pa gp dv nc =>
+    cases sp <;> cases de <;> cases pa <;> cases gp <;> cases dv <;> cases nc <;> decide
+
+/-- Theorem 10 (Classic Family Reform Delta — Spouse + Children):
+    For a married testator with children (no divorce pending), the 2023 amendment
+    DOUBLED the freely disposable quota from 2/8 (25%) to 4/8 (50%). -/
+theorem reform_2023_doubles_disposable_with_spouse_and_children (pa gp nc : Bool) :
+    let f : Family := {
+      hasSpouse := true, hasDescendants := true, hasParents := pa,
+      hasGrandparents := gp, divorcePending := false, hasNonCommonChild := nc
+    }
+    disposableQuotaAt .pre2023 f = 2 ∧ disposableQuotaAt .post2023 f = 4 := by
+  cases pa <;> cases gp <;> cases nc <;> decide
+
+/-- Theorem 11 (Parents' Forced Heirship Abolition Delta):
+    For an unmarried testator with surviving parents and no children, the 2023 amendment
+    eliminated the parents' 4/8 (50%) forced share, raising disposable quota from 50% to 100%. -/
+theorem reform_2023_abolishes_parents_forced_share (gp nc : Bool) :
+    let f : Family := {
+      hasSpouse := false, hasDescendants := false, hasParents := true,
+      hasGrandparents := gp, divorcePending := false, hasNonCommonChild := nc
+    }
+    (forcedSharesAt .pre2023 f).parents = 4 ∧
+    (forcedSharesAt .post2023 f).parents = 0 ∧
+    disposableQuotaAt .pre2023 f = 4 ∧
+    disposableQuotaAt .post2023 f = 8 := by
+  cases gp <;> cases nc <;> decide
+
 end SwissZgb2026

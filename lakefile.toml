@@ -1,9 +1,13 @@
 name = "swiss-law-audit"
 version = "0.1.0"
-defaultTargets = ["SwissLawAudit", "Proofs", "DbgFormal", "ElgFormal", "ZgbInheritance", "StgbSentencing", "SwissLegalReasoning"]
+defaultTargets = ["SwissLawAudit", "FedlexProvenance", "Proofs", "DbgFormal", "ElgFormal", "ZgbInheritance", "StgbSentencing", "SwissLegalReasoning"]
 
 [[lean_lib]]
 name = "SwissLawAudit"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "FedlexProvenance"
 srcDir = "lean"
 
 [[lean_lib]]
