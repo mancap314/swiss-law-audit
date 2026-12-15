@@ -238,10 +238,21 @@ theorem reform_2023_never_reduces_disposable_quota (f : Family) :
 
 /-- Theorem 10 (Classic Family Reform Delta — Spouse + Children):
     For a married testator with children (no divorce pending), the 2023 amendment
-    DOUBLED the freely disposable quota from 2/8 (25%) to 4/8 (50%). -/
-theorem reform_2023_doubles_disposable_with_spouse_and_children (pa gp nc : Bool) :
+    increased the freely disposable quota from 3/8 (37.5%) to 4/8 (50%). -/
+theorem reform_2023_increases_disposable_with_spouse_and_children (pa gp nc : Bool) :
     let f : Family := {
       hasSpouse := true, hasDescendants := true, hasParents := pa,
+      hasGrandparents := gp, divorcePending := false, hasNonCommonChild := nc
+    }
+    disposableQuotaAt .pre2023 f = 3 ∧ disposableQuotaAt .post2023 f = 4 := by
+  cases pa <;> cases gp <;> cases nc <;> decide
+
+/-- Theorem 10b (Unmarried Parent Reform Delta — Doubles Disposable Quota):
+    For an unmarried testator with children, the 2023 amendment DOUBLED the
+    freely disposable quota from 2/8 (25%) to 4/8 (50%). -/
+theorem reform_2023_doubles_disposable_for_unmarried_parent (pa gp nc : Bool) :
+    let f : Family := {
+      hasSpouse := false, hasDescendants := true, hasParents := pa,
       hasGrandparents := gp, divorcePending := false, hasNonCommonChild := nc
     }
     disposableQuotaAt .pre2023 f = 2 ∧ disposableQuotaAt .post2023 f = 4 := by

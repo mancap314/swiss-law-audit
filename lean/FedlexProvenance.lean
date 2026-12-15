@@ -12,6 +12,8 @@
 
 namespace FedlexProvenance
 
+set_option maxRecDepth 4000
+
 /-- Pure, kernel-decidable prefix check on `List Char`. -/
 def isPrefixChars : List Char → List Char → Bool
   | [], _ => true
