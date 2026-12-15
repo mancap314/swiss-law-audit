@@ -2,8 +2,8 @@
 
 [![Verify Lean 4 Proofs](https://github.com/mancap314/swiss-law-audit/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/mancap314/swiss-law-audit/actions/workflows/lean-verify.yml)
 [![Weekly Fedlex Quote-Drift](https://github.com/mancap314/swiss-law-audit/actions/workflows/quote-drift.yml/badge.svg)](https://github.com/mancap314/swiss-law-audit/actions/workflows/quote-drift.yml)
-[![Dashboard](https://img.shields.io/badge/Dashboard-568%20Verified%20Errors-dc2626)](https://mancap314.github.io/swiss-law-audit/)
-[![Audited Precision](https://img.shields.io/badge/Precision-91.5%25%20(172%2F188)-059669)](https://mancap314.github.io/swiss-law-audit/report.html#precision)
+[![Dashboard](https://img.shields.io/badge/Dashboard-572%20Verified%20Errors-dc2626)](https://mancap314.github.io/swiss-law-audit/)
+[![Audited Precision](https://img.shields.io/badge/Precision-91.7%25%20(172%2F188)-059669)](https://mancap314.github.io/swiss-law-audit/report.html#precision)
 [![Coverage](https://img.shields.io/badge/Coverage-Fedlex%20%2B%2026%2F26%20Cantons-2563eb)](https://mancap314.github.io/swiss-law-audit/#canton-map)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6b7280.svg)](LICENSE)
 
@@ -11,7 +11,7 @@
 
 Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*errori logici nel diritto italiano*), this project applies deterministic static analysis (act, article, and paragraph `Abs./al./cpv.` levels), cantonal→cantonal live repeal checks, multilingual consistency verification (DE / FR / IT), live official-source URL checking, **Lean 4.36.0** pure-kernel theorem proving, scored independent precision validation, and a 400-clause 95% Wilson CI statistical extrapolation across the entire Swiss legislative corpus.
 
-> **Interactive Dashboard (all 568 verified errors):** [https://mancap314.github.io/swiss-law-audit/](https://mancap314.github.io/swiss-law-audit/)
+> **Interactive Dashboard (all 572 verified errors):** [https://mancap314.github.io/swiss-law-audit/](https://mancap314.github.io/swiss-law-audit/)
 > **Blog Post (project overview & highlights):** [https://mancap314.github.io/swiss-law-audit.html](https://mancap314.github.io/swiss-law-audit.html)
 > **Technical Report (methodology, precision audit, Wilson CI & 28 sources):** [https://mancap314.github.io/swiss-law-audit/report.html](https://mancap314.github.io/swiss-law-audit/report.html)
 
@@ -25,10 +25,10 @@ Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*e
 | **Federal Akoma Ntoso XML files parsed (DE/FR/IT + future)** | **16,566** (**385,226** articles across DE/FR/IT) |
 | **Cantonal active acts analyzed (all 26/26 cantons)** | **15,995** (**461,018** articles; all 26 cantons represented in findings) |
 | **Total legislative articles analyzed** | **846,244** |
-| **Verified errors published** | **568** (**259** federal · **309** cantonal; **409** certain · **159** probable) |
-| **Lean 4 formal theorems** | **568 / 568** (`by decide` in `lean/SwissLawAudit.lean` & `Proofs_001..004.lean`, CI-verified) |
-| **Live official URL check (HTTP 2xx/3xx)** | **508 / 568** (remaining 60 are BE/GR official portals verified via LexFind; 88/95 federal broken refs unflagged in Fedlex footnotes) |
-| **Independent precision audit** | **91.5%** (**172 / 188** confirmed across all 10 active classes; 92–100% on XML/JSON rules) |
+| **Verified errors published** | **572** (**259** federal · **309** cantonal; **409** certain · **159** probable) |
+| **Lean 4 formal theorems** | **572 / 572** (`by decide` in `lean/SwissLawAudit.lean` & `Proofs_001..004.lean`, CI-verified) |
+| **Live official URL check (HTTP 2xx/3xx)** | **512 / 572** (remaining 60 are BE/GR official portals verified via LexFind; 88/95 federal broken refs unflagged in Fedlex footnotes) |
+| **Independent precision audit** | **91.7%** (**172 / 188** confirmed across all 10 active classes; 92–100% on XML/JSON rules) |
 | **400-clause 95% Wilson CI extrapolation** | **55 – 2,155** broken-ref articles (Federal 0–429 · Cantonal 55–1,726 over 84,874 ref articles) |
 | **Median age of broken references** | **10.9 years** overall (**7.9 yrs** federal · **11.9 yrs** cantonal · max **50.9 yrs**) |
 | **Federal transitive citation-chain depth** | Median **826** acts / law (p90 **828**, p99 **834**; **59.8%** reach >10 acts; **6** obsolete deadlines) |
@@ -43,7 +43,7 @@ Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*e
 | **Reference to non-existent article** | **59** | 23 federal · 36 cantonal | **96.0%** (24/25) | `SR 120.52` Art. 6 → `Art. 13 BWIS` (never existed in SR 120) |
 | **Multilingual ref / structure divergence (DE/FR/IT)** | **59** | 43 federal (incl. 4 missing paragraphs) · 16 bilingual cantonal (FR/VS) | **93.1%** (27/29) | `SR 220` OR Art. 644: **Abs. 2 missing in IT**; `SR 121.2` Art. 14: DE/IT **Art. 76** vs. FR **Art. 75** |
 | **Multilingual numeric / deadline contradiction (DE/FR/IT)** | **37** | 26 federal · 11 cantonal (VS/FR/GR) | **100.0%** (37/37) | `SR 131.231`: **4 mos** vs. **4 yrs** (IT); `GR 496.100`: **Fr. 100** vs. **Fr. 400** (IT); `VS 221.214`: **Fr. 50** vs. **Fr. 100** |
-| **Multilingual modal / logic flip (DE/FR/IT)** | **10** | 8 federal · 2 cantonal (FR/GR MIN/MAX) | **100.0%** (10/10) | `SR 321.0` Art. 162: **≥ 1 yr** vs. **≤ 3 yrs or fine** (IT); `GR 170.410` Art. 13: **≤ 5 yrs** vs. **≥ 5 yrs** (IT) |
+| **Multilingual modal / logic flip (DE/FR/IT)** | **14** | 10 federal · 4 cantonal (FR/GR MIN/MAX) | **100.0%** (14/14) | `SR 321.0` Art. 162: **≥ 1 yr** vs. **≤ 3 yrs or fine** (IT); `GR 170.410` Art. 13: **≤ 5 yrs** vs. **≥ 5 yrs** (IT) |
 | **Orphaned ordinance (repealed Ingress basis)** | **6** | 6 federal (0 live enabling statutes in `<preamble>`) | **100.0%** (6/6) | `SR 613.11` (basis repealed 2008); `SR 832.312.17` / `.314.12` (1911 KUVG repealed 1996) |
 | **Scheduled to break in 2027** | **4** | 2 federal · 2 cantonal | **75.0%** (3/4) | `SR 784.401.11` Art. 10 → `Art. 57 Abs. 1 RTVG` (repealed 2027-01-01) |
 | **Calendar-impossible date** | **2** | 0 federal · 2 cantonal | **100.0%** (2/2) | `BS 561.121` § 10 (*"31. Juni"*); `GL IV G/5/10` Art. 9 (*"31. September"*) |
@@ -53,7 +53,7 @@ Inspired by [DVNS Law](https://www.dovevannoinostrisoldi.com/studi/dvns-law) (*e
 
 ## Executable Semantic Formalizations (Bommarito L3)
 
-Beyond the 568 corpus-wide structural/multilingual consistency proofs, this repository includes four **executable Lean 4 statutory engines** (zero `sorry`, built and kernel-verified by `lake build` in CI):
+Beyond the 572 corpus-wide structural/multilingual consistency proofs, this repository includes four **executable Lean 4 statutory engines** (zero `sorry`, built and kernel-verified by `lake build` in CI):
 
 - **2026 Federal Direct Tax (`DBG`, `SR 642.11`, Art. 16–36)** — [`dbg-formalization/lean/DbgFormal.lean`](dbg-formalization/lean/DbgFormal.lean): exact integer-Rappen tax & deduction engine with formal property proofs (tariff monotonicity, rounding boundaries, marriage penalty, dual-earner cliff) plus a **20-case live differential test** against the official ESTV Tax Calculator ([`dbg-formalization/data/estv_differential_2026.json`](dbg-formalization/data/estv_differential_2026.json)).
 - **2026 Supplementary Benefits (`ELG`, `SR 831.30`, Art. 9, 9a, 10, 11)** — [`elg-formalization/lean/ElgFormal.lean`](elg-formalization/lean/ElgFormal.lean): executable household eligibility & benefit calculation engine with formal proofs of wealth-threshold cliffs and marginal-benefit paradoxes.
@@ -70,13 +70,13 @@ Beyond the 568 corpus-wide structural/multilingual consistency proofs, this repo
 
 ```text
 ├── docs/
-│   ├── index.html                   # Standalone interactive dashboard (all 568 verified errors, zero CDN)
+│   ├── index.html                   # Standalone interactive dashboard (all 572 verified errors, zero CDN)
 │   └── report.html                  # Technical report: pipeline, precision audit, Wilson CI, 28 sources
 ├── data/
-│   ├── findings_verified.json       # All 568 verified findings with quotes, metadata & official links
-│   ├── swiss_law_findings.csv       # Flat CSV export of all 568 verified findings
+│   ├── findings_verified.json       # All 572 verified findings with quotes, metadata & official links
+│   ├── swiss_law_findings.csv       # Flat CSV export of all 572 verified findings
 │   ├── stats_verified.json          # Corpus, duration, cluster, domain, chain & 26-canton statistics
-│   ├── precision_audit.json         # Stratified 188-item independent precision audit (91.5%)
+│   ├── precision_audit.json         # Stratified 188-item independent precision audit (91.7%)
 │   ├── wilson_estimate.json         # Ground-truth 400-clause 95% Wilson CI statistical extrapolation
 │   └── lean_verification.json       # Lean 4.36.0 compiler verification report
 ├── dbg-formalization/
@@ -92,7 +92,7 @@ Beyond the 568 corpus-wide structural/multilingual consistency proofs, this repo
 │       ├── Proofs_001.lean          # Theorems CH00001–CH00200 (by decide)
 │       ├── Proofs_002.lean          # Theorems CH00201–CH00400 (by decide)
 │       ├── Proofs_003.lean          # Theorems CH00401–CH00600 (by decide)
-│       └── Proofs_004.lean          # Theorems CH00601–CH00694 (by decide)
+│       └── Proofs_004.lean          # Theorems CH00601–CH00698 (by decide)
 └── scripts/
     ├── 01_harvest_fedlex.py         # Fedlex SPARQL keyset catalog + Akoma Ntoso XML downloader
     ├── 02_parse_fedlex.py           # Akoma Ntoso XML parser (articles, paragraphs, footnotes, <ref>)
@@ -110,7 +110,7 @@ Beyond the 568 corpus-wide structural/multilingual consistency proofs, this repo
 
 ## Reproducing the Lean 4 Formal Proofs
 
-You can re-verify all **568 / 568** formal theorems locally in ~6 seconds with [Lean 4](https://lean-lang.org/):
+You can re-verify all **572 / 572** formal theorems locally in ~6 seconds with [Lean 4](https://lean-lang.org/):
 
 ```bash
 mkdir -p lean/build

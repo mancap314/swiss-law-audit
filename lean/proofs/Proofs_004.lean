@@ -94,3 +94,7 @@ theorem proof_CH00691 : verifyFinding (.numericDivergence ⟨"CH00691", "chf", 1
 theorem proof_CH00692 : verifyFinding (.numericDivergence ⟨"CH00692", "pct", 7, 2⟩) = true := by decide
 theorem proof_CH00693 : verifyFinding (.modalContradiction ⟨"CH00693", "90 working days", "90 calendar days"⟩) = true := by decide
 theorem proof_CH00694 : verifyFinding (.modalContradiction ⟨"CH00694", "MAX (<= 5 years)", "MIN (>= 5 years)"⟩) = true := by decide
+theorem proof_CH00695 : verifyFinding (.modalContradiction ⟨"CH00695", "STRICT (> 25 kg)", "NON-STRICT (>= 25 kg)"⟩) = true := by decide
+theorem proof_CH00696 : verifyFinding (.modalContradiction ⟨"CH00696", "NON-STRICT (>= 50 m2)", "STRICT (> 50 m2)"⟩) = true := by decide
+theorem proof_CH00697 : verifyFinding (.modalContradiction ⟨"CH00697", "NON-STRICT (>= 10%)", "STRICT (> 10%)"⟩) = true := by decide
+theorem proof_CH00698 : verifyFinding (.modalContradiction ⟨"CH00698", "STRICT (> 10 years)", "NON-STRICT (>= 10 years)"⟩) = true := by decide

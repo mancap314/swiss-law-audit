@@ -1,12 +1,12 @@
 {
   "audit_date": "2026-12-09",
   "elapsed_s": 94.3,
-  "total_verified": 568,
+  "total_verified": 572,
   "dropped_quality": {
     "ref_nonexistent_article": 3
   },
   "dropped_dead_url": 0,
-  "live_url_verified_count": 508,
+  "live_url_verified_count": 512,
   "by_type": {
     "ref_repealed_act": 190,
     "ref_repealed_article": 116,
@@ -16,25 +16,25 @@
     "repeated_word": 85,
     "impossible_date": 2,
     "trilingual_numeric_contradiction": 37,
-    "trilingual_modal_contradiction": 10,
+    "trilingual_modal_contradiction": 14,
     "broken_ingress": 6
   },
   "by_scope": {
-    "federal": 259,
-    "cantonal": 309
+    "federal": 261,
+    "cantonal": 311
   },
   "by_confidence": {
-    "certo": 409,
+    "certo": 413,
     "probabile": 159
   },
   "by_domain": {
-    "State, People & Authorities": 75,
+    "State, People & Authorities": 77,
     "Private Law, Civil Procedure & Enforcement": 52,
     "Criminal Law, Criminal Procedure & Execution": 35,
-    "Education, Science & Culture": 72,
+    "Education, Science & Culture": 73,
     "National Defense": 31,
     "Finance & Taxation": 47,
-    "Public Works, Energy & Transport": 78,
+    "Public Works, Energy & Transport": 79,
     "Health, Labor & Social Security": 95,
     "Economy & Technical Cooperation": 76,
     "Cantonal Systematic (RSG)": 1,
@@ -45,8 +45,9 @@
     "fr": 126,
     "it": 52,
     "fr/de": 9,
-    "de/fr": 16,
-    "de/it": 4
+    "de/fr": 18,
+    "de/it": 4,
+    "de/fr/it": 2
   },
   "durations": {
     "all": {
@@ -205,7 +206,10 @@
       },
       "sources": {
         "lexfind_pdf": 855
-      }
+      },
+      "total": 37,
+      "certo": 0,
+      "probabile": 37
     },
     {
       "canton": "VS",
@@ -222,7 +226,10 @@
       },
       "sources": {
         "lexwork_json": 1386
-      }
+      },
+      "total": 32,
+      "certo": 32,
+      "probabile": 0
     },
     {
       "canton": "GR",
@@ -237,7 +244,10 @@
       },
       "sources": {
         "lexfind_pdf": 419
-      }
+      },
+      "total": 25,
+      "certo": 4,
+      "probabile": 21
     },
     {
       "canton": "BE",
@@ -252,7 +262,10 @@
       },
       "sources": {
         "lexfind_pdf": 712
-      }
+      },
+      "total": 22,
+      "certo": 1,
+      "probabile": 21
     },
     {
       "canton": "NE",
@@ -266,7 +279,10 @@
       },
       "sources": {
         "sil_html": 823
-      }
+      },
+      "total": 22,
+      "certo": 0,
+      "probabile": 22
     },
     {
       "canton": "SZ",
@@ -282,7 +298,10 @@
       },
       "sources": {
         "lexfind_pdf": 430
-      }
+      },
+      "total": 21,
+      "certo": 1,
+      "probabile": 20
     },
     {
       "canton": "FR",
@@ -302,7 +321,10 @@
       "sources": {
         "lexwork_json": 1434,
         "lexwork_pdf": 188
-      }
+      },
+      "total": 20,
+      "certo": 19,
+      "probabile": 1
     },
     {
       "canton": "ZG",
@@ -319,7 +341,10 @@
       "sources": {
         "lexwork_json": 613,
         "lexwork_pdf": 77
-      }
+      },
+      "total": 14,
+      "certo": 14,
+      "probabile": 0
     },
     {
       "canton": "ZH",
@@ -334,7 +359,10 @@
       },
       "sources": {
         "lexfind_pdf": 945
-      }
+      },
+      "total": 14,
+      "certo": 0,
+      "probabile": 14
     },
     {
       "canton": "SO",
@@ -350,7 +378,10 @@
       "sources": {
         "lexwork_json": 389,
         "lexwork_pdf": 151
-      }
+      },
+      "total": 12,
+      "certo": 9,
+      "probabile": 3
     },
     {
       "canton": "BS",
@@ -368,7 +399,10 @@
       "sources": {
         "lexwork_json": 862,
         "lexwork_pdf": 204
-      }
+      },
+      "total": 10,
+      "certo": 10,
+      "probabile": 0
     },
     {
       "canton": "LU",
@@ -385,7 +419,10 @@
       "sources": {
         "lexwork_json": 590,
         "lexwork_pdf": 40
-      }
+      },
+      "total": 10,
+      "certo": 5,
+      "probabile": 5
     },
     {
       "canton": "OW",
@@ -401,7 +438,10 @@
       "sources": {
         "lexwork_json": 395,
         "lexwork_pdf": 122
-      }
+      },
+      "total": 10,
+      "certo": 3,
+      "probabile": 7
     },
     {
       "canton": "AR",
@@ -418,7 +458,10 @@
       "sources": {
         "lexwork_json": 266,
         "lexwork_pdf": 66
-      }
+      },
+      "total": 9,
+      "certo": 7,
+      "probabile": 2
     },
     {
       "canton": "BL",
@@ -434,7 +477,10 @@
       "sources": {
         "lexwork_json": 855,
         "lexwork_pdf": 5
-      }
+      },
+      "total": 7,
+      "certo": 7,
+      "probabile": 0
     },
     {
       "canton": "NW",
@@ -450,7 +496,10 @@
       "sources": {
         "lexwork_json": 397,
         "lexwork_pdf": 4
-      }
+      },
+      "total": 7,
+      "certo": 7,
+      "probabile": 0
     },
     {
       "canton": "SG",
@@ -465,7 +514,10 @@
       "sources": {
         "lexwork_json": 721,
         "lexwork_pdf": 10
-      }
+      },
+      "total": 7,
+      "certo": 4,
+      "probabile": 3
     },
     {
       "canton": "AI",
@@ -480,7 +532,10 @@
       "sources": {
         "lexwork_json": 414,
         "lexwork_pdf": 7
-      }
+      },
+      "total": 6,
+      "certo": 6,
+      "probabile": 0
     },
     {
       "canton": "GL",
@@ -497,7 +552,10 @@
       "sources": {
         "lexwork_json": 482,
         "lexwork_pdf": 7
-      }
+      },
+      "total": 6,
+      "certo": 6,
+      "probabile": 0
     },
     {
       "canton": "AG",
@@ -512,7 +570,10 @@
       "sources": {
         "lexwork_json": 399,
         "lexwork_pdf": 64
-      }
+      },
+      "total": 5,
+      "certo": 5,
+      "probabile": 0
     },
     {
       "canton": "VD",
@@ -526,7 +587,10 @@
       },
       "sources": {
         "blv_html": 897
-      }
+      },
+      "total": 4,
+      "certo": 4,
+      "probabile": 0
     },
     {
       "canton": "SH",
@@ -539,7 +603,10 @@
       },
       "sources": {
         "lexwork_json": 432
-      }
+      },
+      "total": 3,
+      "certo": 3,
+      "probabile": 0
     },
     {
       "canton": "TG",
@@ -554,7 +621,10 @@
       "sources": {
         "lexwork_json": 460,
         "lexwork_pdf": 1
-      }
+      },
+      "total": 3,
+      "certo": 3,
+      "probabile": 0
     },
     {
       "canton": "TI",
@@ -568,7 +638,10 @@
       },
       "sources": {
         "ti_html": 623
-      }
+      },
+      "total": 2,
+      "certo": 0,
+      "probabile": 2
     },
     {
       "canton": "UR",
@@ -582,7 +655,10 @@
       "sources": {
         "lexwork_json": 367,
         "lexwork_pdf": 12
-      }
+      },
+      "total": 2,
+      "certo": 2,
+      "probabile": 0
     },
     {
       "canton": "GE",
@@ -595,7 +671,10 @@
       },
       "sources": {
         "sil_html": 377
-      }
+      },
+      "total": 1,
+      "certo": 0,
+      "probabile": 1
     }
   ],
   "by_type_scope": {
@@ -640,9 +719,9 @@
       "total": 37
     },
     "trilingual_modal_contradiction": {
-      "federal": 8,
-      "cantonal": 2,
-      "total": 10
+      "federal": 10,
+      "cantonal": 4,
+      "total": 14
     },
     "broken_ingress": {
       "federal": 6,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Step 8: Build standalone, zero-CDN-dependency GitHub Pages site at:
-  - docs/index.html  (interactive DVNS-Law-parity dashboard for all 568 Lean-verified findings)
+  - docs/index.html  (interactive DVNS-Law-parity dashboard for all 572 Lean-verified findings)
   - docs/report.html (dedicated methodology, precision audit, 400-clause Wilson CI, durations,
                       limitations, and 28-source official portal & licensing report)
 """
@@ -227,13 +227,13 @@ INDEX_HTML = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Swiss Law Audit — Formal Verification (Lean 4) of Federal &amp; 26-Canton Legislation</title>
 <meta property="og:title" content="Swiss Law Audit — 846,244 Articles Checked in Lean 4" />
-<meta property="og:description" content="568 Lean 4 proofs across Swiss federal law, all 26 cantons &amp; all 10 largest cities, plus 4 executable L3 statutory engines (DBG, ELG, ZGB, StGB) and Route C constitutional reasoning." />
+<meta property="og:description" content="572 Lean 4 proofs across Swiss federal law, all 26 cantons &amp; all 10 largest cities, plus 4 executable L3 statutory engines (DBG, ELG, ZGB, StGB) and Route C constitutional reasoning." />
 <meta property="og:image" content="https://mancap314.github.io/swiss-law-audit/og-card.png" />
 <meta property="og:url" content="https://mancap314.github.io/swiss-law-audit/" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Swiss Law Audit — 846,244 Articles Checked in Lean 4" />
-<meta name="twitter:description" content="568 Lean 4 proofs across Swiss federal law, all 26 cantons &amp; all 10 largest cities, plus 4 executable L3 engines (Route A + B + C)." />
+<meta name="twitter:description" content="572 Lean 4 proofs across Swiss federal law, all 26 cantons &amp; all 10 largest cities, plus 4 executable L3 engines (Route A + B + C)." />
 <meta name="twitter:image" content="https://mancap314.github.io/swiss-law-audit/og-card.png" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <style>__SHARED_CSS__</style>
@@ -244,7 +244,7 @@ INDEX_HTML = """<!DOCTYPE html>
     <div class="header-top">
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
         <span class="badge badge-primary">SWISS FORMAL VERIFICATION STUDY</span>
-        <span class="badge">Lean 4.36.0 · 568/568 Proved</span>
+        <span class="badge">Lean 4.36.0 · 572/572 Proved</span>
         <span class="badge">Fedlex + All 26/26 Cantons · Dec 9, 2026</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -263,11 +263,11 @@ INDEX_HTML = """<!DOCTYPE html>
       <h1>Swiss Law Formal Consistency Check</h1>
     </div>
     <p class="muted" style="max-width:860px;">
-      Automated audit of <strong>846,244 articles</strong> across Swiss federal law and <strong>all 26 cantons</strong>: broken citations, impossible dates, and DE/FR/IT contradictions. All <strong id="hdr-total">568 findings</strong> are formally proved in <strong>Lean 4</strong> and independently precision-audited.
+      Automated audit of <strong>846,244 articles</strong> across Swiss federal law and <strong>all 26 cantons</strong>: broken citations, impossible dates, and DE/FR/IT contradictions. All <strong id="hdr-total">572 findings</strong> are formally proved in <strong>Lean 4</strong> and independently precision-audited.
     </p>
     <nav class="nav-bar" aria-label="Page sections">
       <a class="nav-pill" href="#canton-map">Canton Map</a>
-      <a class="nav-pill" href="#unit-section">568 Unit Grid</a>
+      <a class="nav-pill" href="#unit-section">572 Unit Grid</a>
       <a class="nav-pill" href="#types">Error Classes</a>
       <a class="nav-pill" href="#examples">Annotated Examples</a>
       <a class="nav-pill" href="#when">Duration &amp; Decades</a>
@@ -275,7 +275,7 @@ INDEX_HTML = """<!DOCTYPE html>
       <a class="nav-pill" href="#municipal-pilot">Municipal Pilot</a>
       <a class="nav-pill" href="#simplify">Simplification &amp; Chains</a>
       <a class="nav-pill" href="#burden">Regulatory Domains</a>
-      <a class="nav-pill" href="#explorer">568-Row Explorer</a>
+      <a class="nav-pill" href="#explorer">572-Row Explorer</a>
       <a class="nav-pill" href="report.html">Full Report &nearr;</a>
     </nav>
   </header>
@@ -301,15 +301,15 @@ INDEX_HTML = """<!DOCTYPE html>
     </div>
     <div id="map-status" class="map-status">
       <span>Hover a canton for details, or click to inspect its verified errors in the explorer.</span>
-      <span class="mono muted">309 cantonal · 259 federal (CH) · 568 total</span>
+      <span class="mono muted">311 cantonal · 261 federal (CH) · 572 total</span>
     </div>
   </section>
 
   <section class="kpi-grid">
     <div class="card">
       <div class="kpi-sub">Verified Errors Published</div>
-      <div class="kpi-val">568</div>
-      <div class="kpi-sub">259 federal · 309 cantonal (409 certain)</div>
+      <div class="kpi-val">572</div>
+      <div class="kpi-sub">261 federal · 311 cantonal (413 certain)</div>
     </div>
     <div class="card">
       <div class="kpi-sub">Corpus Analyzed</div>
@@ -323,12 +323,12 @@ INDEX_HTML = """<!DOCTYPE html>
     </div>
     <div class="card">
       <div class="kpi-sub">Audited Precision &amp; 95% CI</div>
-      <div class="kpi-val">91.5%</div>
-      <div class="kpi-sub">172/188 audited · Est. 55–2,155 broken refs</div>
+      <div class="kpi-val">91.7%</div>
+      <div class="kpi-sub">176/192 audited · Est. 55–2,155 broken refs</div>
     </div>
     <div class="card">
       <div class="kpi-sub">Formal Lean 4 Proofs</div>
-      <div class="kpi-val">568 / 568</div>
+      <div class="kpi-val">572 / 572</div>
       <div class="kpi-sub">100% pure-kernel <code>by decide</code> (6.2s)</div>
     </div>
   </section>
@@ -435,7 +435,7 @@ INDEX_HTML = """<!DOCTYPE html>
   <section id="unit-section" class="card">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
       <div>
-        <h2>Every Square Is a Verified Error (568 Total)</h2>
+        <h2>Every Square Is a Verified Error (572 Total)</h2>
         <p class="kpi-sub">Click any square to jump to and filter the interactive explorer below.</p>
       </div>
       <div style="display:flex;gap:14px;font-size:12px;">
@@ -477,7 +477,7 @@ INDEX_HTML = """<!DOCTYPE html>
         <h2>Annotated Flagship Examples — One Per Defect Class</h2>
         <p class="kpi-sub">Every example below is live-verified on its official government portal and formally proved in Lean 4.</p>
       </div>
-      <a class="btn" href="report.html#precision">See Independent Precision Audit (91.5%) &rarr;</a>
+      <a class="btn" href="report.html#precision">See Independent Precision Audit (91.7%) &rarr;</a>
     </div>
     <div id="showcase-grid" class="showcase-grid"></div>
   </section>
@@ -513,7 +513,7 @@ INDEX_HTML = """<!DOCTYPE html>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
       <div>
         <h2>Subject-Matter &amp; Regulatory Domain Breakdown (Official SR Classification)</h2>
-        <p class="kpi-sub">Distribution of all 568 verified defects across the official Swiss Systematic Compilation (SR) 9-domain taxonomy.</p>
+        <p class="kpi-sub">Distribution of all 572 verified defects across the official Swiss Systematic Compilation (SR) 9-domain taxonomy.</p>
       </div>
       <span class="badge">No synthetic CHF cost invented</span>
     </div>
@@ -541,7 +541,7 @@ INDEX_HTML = """<!DOCTYPE html>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
       <div>
         <h2>Municipal Pilot — 11 Major Swiss Cities (2,005 Acts · 21 Findings)</h2>
-        <p class="kpi-sub">City-level scan across all three linguistic regions covering <strong>all 10 of Switzerland's 10 largest cities</strong> (Basel is already covered under Canton <code>BS</code>) plus bilingual Fribourg and Schaffhausen. Kept separate from the 568-finding Federal + 26-Canton census.</p>
+        <p class="kpi-sub">City-level scan across all three linguistic regions covering <strong>all 10 of Switzerland's 10 largest cities</strong> (Basel is already covered under Canton <code>BS</code>) plus bilingual Fribourg and Schaffhausen. Kept separate from the 572-finding Federal + 26-Canton census.</p>
       </div>
       <span class="badge">10/10 Top Cities · 29,159 Articles · Live Verified</span>
     </div>
@@ -767,14 +767,14 @@ INDEX_HTML = """<!DOCTYPE html>
     <div class="filters">
       <input id="f-search" type="text" placeholder="Search SR, title, quote, ID..." />
       <select id="f-type">
-        <option value="">All 10 Active Error Classes (568)</option>
+        <option value="">All 10 Active Error Classes (572)</option>
         <option value="ref_repealed_act">Reference to repealed act (190)</option>
         <option value="ref_repealed_article">Reference to repealed article / para (116)</option>
         <option value="repeated_word">Repeated word typo (85)</option>
         <option value="ref_nonexistent_article">Reference to non-existent article (59)</option>
         <option value="multilingual_divergence">Multilingual ref / structure divergence DE/FR/IT (59)</option>
         <option value="trilingual_numeric_contradiction">Multilingual numeric / deadline contradiction DE/FR/IT (37)</option>
-        <option value="trilingual_modal_contradiction">Multilingual modal / logic flip DE/FR/IT (10)</option>
+        <option value="trilingual_modal_contradiction">Multilingual modal / logic flip DE/FR/IT (14)</option>
         <option value="broken_ingress">Orphaned ordinance / repealed Ingress basis (6)</option>
         <option value="ref_future_break">Breaks on 2027-01-01 (4)</option>
         <option value="impossible_date">Impossible calendar date (2)</option>
@@ -1277,7 +1277,7 @@ REPORT_HTML = f"""<!DOCTYPE html>
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
         <span class="badge badge-primary">METHODOLOGY &amp; VERIFICATION REPORT</span>
         <span class="badge">Snapshot: Dec 9, 2026</span>
-        <span class="badge">Lean 4.36.0 · 568/568 Proved</span>
+        <span class="badge">Lean 4.36.0 · 572/572 Proved</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <a class="btn" href="index.html">&larr; Interactive Dashboard</a>
